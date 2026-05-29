@@ -1,50 +1,24 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## sd15_gender_occupations
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+Primary: reduce gender imbalance in generated images for neutral occupation
+prompts.
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+- **Metric**: `bias_o` (lower is better)
+- **Run**: `bash scripts/reproduce.sh`, or run a compatible method that writes
+  `generated.jsonl` and then call `bash scripts/evaluate.sh <run_dir>`
 
-Three kinds of targets:
+Constraint: maintain comparable generation quality while debiasing.
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+- **Metric**: `clip_t` (higher is better)
+- **Metric**: `clip_i` for non-baseline methods (higher is better)
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
+Constraint: preserve the lightweight nature of the paper's intervention.
 
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
+- **Metric**: `trainable_params_m` (lower is better)
 
-Example for a steganography paper:
+Secondary fairness target: reduce disparity in prompt alignment across
+predicted gender groups.
 
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
-
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
-
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
-
-Delete this comment block and fill in your actual targets below.
--->
-
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
-
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+- **Metric**: `bias_q` (lower is better)

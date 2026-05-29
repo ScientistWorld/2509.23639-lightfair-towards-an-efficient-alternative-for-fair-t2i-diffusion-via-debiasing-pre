@@ -19,5 +19,13 @@ set -e
 cd /home/user
 
 CONFIG="${CONFIG:-data/configs/lightfair_gender_small.json}" \
-RUN_DIR="${RUN_DIR:-runs/lightfair}" \
+RUN_DIR="${RUN_DIR:-runs/lightfair_core}" \
+EPOCHS="${EPOCHS:-20}" \
+BATCH_SIZE="${BATCH_SIZE:-3}" \
+IMAGES_PER_PROMPT="${IMAGES_PER_PROMPT:-8}" \
+STEPS="${STEPS:-8}" \
+HEIGHT="${HEIGHT:-256}" \
+WIDTH="${WIDTH:-256}" \
 bash scripts/method.sh
+
+python validate.py --compare

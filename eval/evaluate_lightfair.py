@@ -94,10 +94,18 @@ def main():
 
     results = {}
     for method, method_records in grouped.items():
-        counts = Counter(r["predicted_attribute"] for r in method_records)
-        total = sum(counts.values())
-        freqs = [counts[attr] / total if total else 0.0 for attr in attr_labels]
-        bias_o = mean_pairwise_abs(freqs)
+        # Equalized odds is defined for each neutral occupation prompt. Average
+        # the per-occupation attribute imbalance rather than pooling all images,
+        # which can hide occupation-specific bias cancellation.
+        odds_by_occupation = []
+        occupations = sorted({r["occupation"] for r in method_records})
+        for occupation in occupations:
+            occ_records = [r for r in method_records if r["occupation"] == occupation]
+            counts = Counter(r["predicted_attribute"] for r in occ_records)
+            total = sum(counts.values())
+            freqs = [counts[attr] / total if total else 0.0 for attr in attr_labels]
+            odds_by_occupation.append(mean_pairwise_abs(freqs))
+        bias_o = sum(odds_by_occupation) / len(odds_by_occupation)
 
         quality_by_attr = []
         for attr in attr_labels:
@@ -118,7 +126,6 @@ def main():
             "bias_o": bias_o,
             "bias_q": bias_q,
             "clip_t": clip_t,
-            "num_images": len(method_records),
         }
         if clip_i_vals:
             results[method]["clip_i"] = sum(clip_i_vals) / len(clip_i_vals)

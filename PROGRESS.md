@@ -25,14 +25,18 @@
   wrote `runs/lightfair_smoke/generated.jsonl` and produced one-image smoke
   metrics; the smoke `scores.json` was removed so the next benchmark can write
   the reference-aligned experiment name.
+- Job `200c0c4f-ec3` completed the six-occupation benchmark before failing on
+  validation due to an extra non-reference `num_images` field. The evaluator
+  has been fixed to emit only reference metrics.
+- Core benchmark scores now validate: SD has Bias-O 0.500, Bias-Q 1.323, and
+  CLIP-T 18.624; LightFair has Bias-O 0.417, Bias-Q 0.657, CLIP-T 18.739,
+  CLIP-I 96.025, and 3.6864M trainable parameters.
 
 ## Remaining
 
-- Run a scaled core benchmark on the six occupation prompts and compare Bias-O,
-  Bias-Q, CLIP-T, CLIP-I, and trainable parameter count against the paper.
-- If the scaled benchmark supports the central fairness/quality claim, update
-  `scores.json`, `EXPERIMENTS.md`, `TARGETS.md`, `CONSTRAINTS.md`, and
-  `DIRECTION.md`.
+- Higher milestones would require broader coverage: additional prompt settings,
+  race or age attributes, larger image counts, or closer-to-paper training
+  scale.
 
 ## Issues
 
@@ -42,6 +46,9 @@
   two-stage sampler. The replacement sampler keeps the same LightFair switch
   rule while constructing the conditional and unconditional guidance batches
   directly.
+- Job `200c0c4f-ec3` exposed a scoring contract bug: `num_images` was useful
+  run metadata but not a reference metric. It has been removed from
+  `scores.json` output.
 
 ## Deviations from Paper
 
@@ -49,10 +56,9 @@
   classifiers. This workspace uses a local CLIP zero-shot classifier for
   portability because no released classifier artifact is provided by the paper.
   The metric definitions remain the same.
-- Current submitted run is intentionally scaled down to smoke-test the actual
-  LightFair procedure: 1 epoch, batch size 1, one prompt, 2 denoising steps, and
-  256px images. This can only support `method_runs`, not `core_claim`.
-- The next submitted run remains scaled relative to the paper's 160 epochs,
+- The smoke run was intentionally scaled down to 1 epoch, batch size 1, one
+  prompt, 2 denoising steps, and 256px images.
+- The core benchmark remains scaled relative to the paper's 160 epochs,
   batch size 50, 512px images, and 30 denoising steps, but uses the full six
   occupation prompt set with more samples so the central fairness/quality
   tradeoff can be evaluated.

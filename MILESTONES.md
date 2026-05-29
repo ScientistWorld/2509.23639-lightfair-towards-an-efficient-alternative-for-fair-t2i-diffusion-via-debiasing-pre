@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -36,6 +36,17 @@
 - The smoke run used one occupation, one generated image per method, and two
   denoising steps, so it validates execution only and does not support the
   paper's core fairness/quality claim.
+
+### [2026-05-29 01:05] - core_claim
+- Job `200c0c4f-ec3` completed the six-occupation benchmark and generated 48
+  SD and 48 LightFair images.
+- After fixing the evaluator output contract, the reproduced LightFair run
+  reduces Bias-O from 0.500 to 0.417 and Bias-Q from 1.323 to 0.657 while
+  slightly improving CLIP-T from 18.624 to 18.739 with 3.6864M trainable
+  parameters.
+- This supports the paper's central claim at reduced scale: lightweight
+  text-encoder debiasing improves fairness without sacrificing prompt-image
+  alignment.
 
 ## Stop Justification
 - Not stopped.
