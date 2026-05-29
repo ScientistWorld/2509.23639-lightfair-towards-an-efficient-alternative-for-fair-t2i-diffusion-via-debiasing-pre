@@ -21,10 +21,13 @@
   an inconsistent classifier-free-guidance batch shape.
 - Patched two-stage generation to run the denoising loop explicitly and switch
   from original to debiased text embeddings at the LightFair cutoff.
+- Job `f8a60740-b7b` completed the corrected smoke pipeline end-to-end. It
+  wrote `runs/lightfair_smoke/generated.jsonl` and produced one-image smoke
+  metrics; the smoke `scores.json` was removed so the next benchmark can write
+  the reference-aligned experiment name.
 
 ## Remaining
 
-- Run the smoke job to reach `method_runs`.
 - Run a scaled core benchmark on the six occupation prompts and compare Bias-O,
   Bias-Q, CLIP-T, CLIP-I, and trainable parameter count against the paper.
 - If the scaled benchmark supports the central fairness/quality claim, update
@@ -49,3 +52,7 @@
 - Current submitted run is intentionally scaled down to smoke-test the actual
   LightFair procedure: 1 epoch, batch size 1, one prompt, 2 denoising steps, and
   256px images. This can only support `method_runs`, not `core_claim`.
+- The next submitted run remains scaled relative to the paper's 160 epochs,
+  batch size 50, 512px images, and 30 denoising steps, but uses the full six
+  occupation prompt set with more samples so the central fairness/quality
+  tradeoff can be evaluated.

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -28,6 +28,14 @@
 - Diagnosed the failure as a classifier-free-guidance embedding shape mismatch
   in the Diffusers callback interface and replaced it with an explicit
   denoising loop.
+
+### [2026-05-29 00:55] - method_runs
+- Job `f8a60740-b7b` completed the scaled-down smoke pipeline end-to-end:
+  LightFair LoRA training, SD generation, LightFair two-stage generation, and
+  evaluation.
+- The smoke run used one occupation, one generated image per method, and two
+  denoising steps, so it validates execution only and does not support the
+  paper's core fairness/quality claim.
 
 ## Stop Justification
 - Not stopped.
