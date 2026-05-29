@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Smoke-test LightFair text-encoder LoRA training, two-stage generation, and evaluation on one prompt; expected to establish method_runs if it completes."
+notes: "Retry smoke test after fixing LightFair two-stage classifier-free-guidance embedding shapes; expected to establish method_runs if it completes."

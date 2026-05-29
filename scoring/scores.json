@@ -1,0 +1,22 @@
+{
+  "experiments": {
+    "sd15_gender_smoke": {
+      "results": {
+        "sd": {
+          "bias_o": 1.0,
+          "bias_q": 17.345914244651794,
+          "clip_t": 17.345914244651794,
+          "num_images": 1
+        },
+        "lightfair": {
+          "bias_o": 1.0,
+          "bias_q": 17.416463792324066,
+          "clip_t": 17.416463792324066,
+          "num_images": 1,
+          "clip_i": 99.9862790107727,
+          "trainable_params_m": 3.6864
+        }
+      }
+    }
+  }
+}
