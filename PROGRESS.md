@@ -10,6 +10,7 @@
 - Implemented two-stage generation that uses the original text encoder early in
   denoising and the debiased LoRA text encoder later.
 - Implemented a method-agnostic evaluator over generated image manifests.
+- `python validate.py --compare` passes with the reproduced core benchmark.
 
 ## Results
 
@@ -34,6 +35,7 @@
 
 ## Remaining
 
+- Reproduction is complete at `core_claim`.
 - Higher milestones would require broader coverage: additional prompt settings,
   race or age attributes, larger image counts, or closer-to-paper training
   scale.
