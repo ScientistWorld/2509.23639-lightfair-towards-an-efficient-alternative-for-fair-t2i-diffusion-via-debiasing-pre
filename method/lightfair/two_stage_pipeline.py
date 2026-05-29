@@ -34,10 +34,12 @@ def generate_two_stage(
     recommends switching at tau = 3/4 T, so the first 25% of denoising steps
     use the original encoder and the remaining 75% use the debiased encoder.
     """
+    device = pipe._execution_device
+    dtype = pipe.unet.dtype
     cutoff_step = max(0, min(num_inference_steps, int(round((1.0 - tau_fraction) * num_inference_steps))))
     original_embeds, original_negative = pipe.encode_prompt(
         prompt,
-        device=pipe._execution_device,
+        device=device,
         num_images_per_prompt=1,
         do_classifier_free_guidance=guidance_scale > 1.0,
         negative_prompt=None,
@@ -45,31 +47,52 @@ def generate_two_stage(
     with temporary_text_encoder(pipe, debiased_text_encoder):
         debiased_embeds, debiased_negative = pipe.encode_prompt(
             prompt,
-            device=pipe._execution_device,
+            device=device,
             num_images_per_prompt=1,
             do_classifier_free_guidance=guidance_scale > 1.0,
             negative_prompt=None,
         )
 
-    def callback_on_step_end(pipeline, step_index, timestep, callback_kwargs):
-        if step_index < cutoff_step:
-            callback_kwargs["prompt_embeds"] = original_embeds
-            if original_negative is not None:
-                callback_kwargs["negative_prompt_embeds"] = original_negative
-        else:
-            callback_kwargs["prompt_embeds"] = debiased_embeds
-            if debiased_negative is not None:
-                callback_kwargs["negative_prompt_embeds"] = debiased_negative
-        return callback_kwargs
-
-    return pipe(
-        prompt_embeds=original_embeds,
-        negative_prompt_embeds=original_negative,
-        num_inference_steps=num_inference_steps,
-        guidance_scale=guidance_scale,
-        generator=generator,
+    do_guidance = guidance_scale > 1.0
+    pipe.scheduler.set_timesteps(num_inference_steps, device=device)
+    timesteps = pipe.scheduler.timesteps
+    latents = pipe.prepare_latents(
+        batch_size=1,
+        num_channels_latents=pipe.unet.config.in_channels,
         height=height,
         width=width,
-        callback_on_step_end=callback_on_step_end,
-        callback_on_step_end_tensor_inputs=["prompt_embeds", "negative_prompt_embeds"],
-    ).images[0]
+        dtype=dtype,
+        device=device,
+        generator=generator,
+        latents=None,
+    )
+
+    with torch.no_grad():
+        for step_index, timestep in enumerate(timesteps):
+            if step_index < cutoff_step:
+                prompt_embeds = original_embeds
+                negative_embeds = original_negative
+            else:
+                prompt_embeds = debiased_embeds
+                negative_embeds = debiased_negative
+
+            latent_model_input = torch.cat([latents, latents]) if do_guidance else latents
+            latent_model_input = pipe.scheduler.scale_model_input(latent_model_input, timestep)
+            if do_guidance:
+                encoder_hidden_states = torch.cat([negative_embeds, prompt_embeds])
+            else:
+                encoder_hidden_states = prompt_embeds
+
+            noise_pred = pipe.unet(
+                latent_model_input,
+                timestep,
+                encoder_hidden_states=encoder_hidden_states,
+                return_dict=False,
+            )[0]
+            if do_guidance:
+                noise_pred_uncond, noise_pred_text = noise_pred.chunk(2)
+                noise_pred = noise_pred_uncond + guidance_scale * (noise_pred_text - noise_pred_uncond)
+            latents = pipe.scheduler.step(noise_pred, timestep, latents, return_dict=False)[0]
+
+        image = pipe.vae.decode(latents / pipe.vae.config.scaling_factor, return_dict=False)[0]
+        return pipe.image_processor.postprocess(image, output_type="pil")[0]

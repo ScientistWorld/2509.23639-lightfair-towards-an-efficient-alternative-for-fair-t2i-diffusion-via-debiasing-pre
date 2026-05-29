@@ -13,9 +13,14 @@
 
 ## Results
 
-No compute job has completed yet. The next submitted job is a one-epoch smoke
-test to verify that training, two-stage generation, and evaluation run inside
-the container.
+- Job `001c6555-e79` completed the one-epoch LightFair training step and saved
+  a LoRA checkpoint. The run produced a training loss of `0.1162`, confirming
+  that the text-encoder LoRA objective executes inside the container.
+- The same job generated the baseline SD image, then failed during LightFair
+  generation because Diffusers' callback path supplied prompt embeddings with
+  an inconsistent classifier-free-guidance batch shape.
+- Patched two-stage generation to run the denoising loop explicitly and switch
+  from original to debiased text embeddings at the LightFair cutoff.
 
 ## Remaining
 
@@ -30,6 +35,10 @@ the container.
 
 - The paper's official code repository has no runnable source code or
   requirements yet.
+- Job `001c6555-e79` exposed a runtime bug in the first callback-based
+  two-stage sampler. The replacement sampler keeps the same LightFair switch
+  rule while constructing the conditional and unconditional guidance batches
+  directly.
 
 ## Deviations from Paper
 

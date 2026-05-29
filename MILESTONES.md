@@ -22,5 +22,12 @@
 - Implemented the initial standalone LightFair reproduction and prepared a
   smoke job.
 
+### [2026-05-29 00:50] - none
+- Job `001c6555-e79` ran LightFair LoRA training for one smoke epoch and saved
+  a checkpoint, but failed during two-stage LightFair image generation.
+- Diagnosed the failure as a classifier-free-guidance embedding shape mismatch
+  in the Diffusers callback interface and replaced it with an explicit
+  denoising loop.
+
 ## Stop Justification
 - Not stopped.
