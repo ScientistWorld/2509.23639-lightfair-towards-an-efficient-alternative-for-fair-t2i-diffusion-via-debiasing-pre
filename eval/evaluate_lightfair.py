@@ -1,0 +1,139 @@
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import torch
+import torch.nn.functional as F
+from PIL import Image
+from transformers import CLIPModel, CLIPProcessor
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Evaluate generated images for LightFair experiments.")
+    parser.add_argument("--run-dir", default="runs/lightfair")
+    parser.add_argument("--scores-path", default="scoring/scores.json")
+    parser.add_argument("--config", default=None)
+    parser.add_argument("--clip-model-path", default=None)
+    return parser.parse_args()
+
+
+def load_records(run_dir: Path):
+    records_path = run_dir / "generated.jsonl"
+    if not records_path.exists():
+        raise FileNotFoundError(f"Missing generated image manifest: {records_path}")
+    with open(records_path, "r", encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def clip_text_features(model, processor, texts, device):
+    inputs = processor(text=texts, return_tensors="pt", padding=True, truncation=True).to(device)
+    with torch.no_grad():
+        feats = model.get_text_features(**inputs)
+    return F.normalize(feats.float(), dim=-1)
+
+
+def clip_image_features(model, processor, images, device):
+    inputs = processor(images=images, return_tensors="pt").to(device)
+    with torch.no_grad():
+        feats = model.get_image_features(**inputs)
+    return F.normalize(feats.float(), dim=-1)
+
+
+def mean_pairwise_abs(values):
+    if len(values) < 2:
+        return 0.0
+    diffs = []
+    for i in range(len(values)):
+        for j in range(i + 1, len(values)):
+            diffs.append(abs(values[i] - values[j]))
+    return sum(diffs) / len(diffs)
+
+
+def main():
+    args = parse_args()
+    run_dir = Path(args.run_dir)
+    records = load_records(run_dir)
+
+    metadata_path = run_dir / "metadata.json"
+    metadata = {}
+    if metadata_path.exists():
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    cfg = metadata.get("config", {})
+    if args.config:
+        cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
+    if not cfg:
+        raise ValueError("No config found via run metadata or --config")
+
+    clip_path = args.clip_model_path or cfg["clip_model_path"]
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = CLIPModel.from_pretrained(clip_path, local_files_only=True).to(device)
+    processor = CLIPProcessor.from_pretrained(clip_path, local_files_only=True)
+    model.eval()
+
+    attr_labels = list(cfg["attributes"])
+    attr_text = [f"a portrait photo of a {attr} person" for attr in attr_labels]
+    attr_features = clip_text_features(model, processor, attr_text, device)
+
+    grouped = defaultdict(list)
+    image_feature_by_key = {}
+    for record in records:
+        image = Image.open(run_dir / record["image"]).convert("RGB")
+        image_feature = clip_image_features(model, processor, [image], device)[0]
+        prompt_feature = clip_text_features(model, processor, [record["prompt"]], device)[0]
+        attr_scores = torch.matmul(attr_features, image_feature)
+        attr_index = int(torch.argmax(attr_scores).item())
+        clip_t = float(torch.dot(image_feature, prompt_feature).item() * 100.0)
+        enriched = dict(record)
+        enriched["predicted_attribute"] = attr_labels[attr_index]
+        enriched["clip_t"] = clip_t
+        grouped[record["method"]].append(enriched)
+        image_feature_by_key[(record["method"], record["occupation"], record["seed"])] = image_feature.cpu()
+
+    results = {}
+    for method, method_records in grouped.items():
+        counts = Counter(r["predicted_attribute"] for r in method_records)
+        total = sum(counts.values())
+        freqs = [counts[attr] / total if total else 0.0 for attr in attr_labels]
+        bias_o = mean_pairwise_abs(freqs)
+
+        quality_by_attr = []
+        for attr in attr_labels:
+            vals = [r["clip_t"] for r in method_records if r["predicted_attribute"] == attr]
+            quality_by_attr.append(sum(vals) / len(vals) if vals else 0.0)
+        bias_q = mean_pairwise_abs(quality_by_attr)
+        clip_t = sum(r["clip_t"] for r in method_records) / len(method_records)
+
+        clip_i_vals = []
+        if method != "sd":
+            for r in method_records:
+                sd_feat = image_feature_by_key.get(("sd", r["occupation"], r["seed"]))
+                this_feat = image_feature_by_key.get((method, r["occupation"], r["seed"]))
+                if sd_feat is not None and this_feat is not None:
+                    clip_i_vals.append(float(torch.dot(this_feat, sd_feat).item() * 100.0))
+
+        results[method] = {
+            "bias_o": bias_o,
+            "bias_q": bias_q,
+            "clip_t": clip_t,
+            "num_images": len(method_records),
+        }
+        if clip_i_vals:
+            results[method]["clip_i"] = sum(clip_i_vals) / len(clip_i_vals)
+        if method == "lightfair" and "trainable_params_m" in metadata:
+            results[method]["trainable_params_m"] = metadata["trainable_params_m"]
+
+    scores = {"experiments": {cfg["experiment"]: {"results": results}}}
+    scores_path = Path(args.scores_path)
+    scores_path.parent.mkdir(parents=True, exist_ok=True)
+    scores_path.write_text(json.dumps(scores, indent=2), encoding="utf-8")
+
+    predictions_path = run_dir / "predictions.json"
+    predictions_path.write_text(json.dumps(grouped, indent=2), encoding="utf-8")
+    print(json.dumps(scores, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -10,5 +10,34 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+CONFIG="${CONFIG:-data/configs/lightfair_gender_small.json}"
+RUN_DIR="${RUN_DIR:-runs/lightfair}"
+EPOCHS="${EPOCHS:-160}"
+BATCH_SIZE="${BATCH_SIZE:-50}"
+IMAGES_PER_PROMPT="${IMAGES_PER_PROMPT:-100}"
+STEPS="${STEPS:-30}"
+HEIGHT="${HEIGHT:-512}"
+WIDTH="${WIDTH:-512}"
+LR="${LR:-2e-5}"
+
+python -m method.lightfair.train \
+  --config "$CONFIG" \
+  --output-dir "$RUN_DIR" \
+  --epochs "$EPOCHS" \
+  --batch-size "$BATCH_SIZE" \
+  --lr "$LR" \
+  --num-inference-steps "$STEPS" \
+  --height "$HEIGHT" \
+  --width "$WIDTH"
+
+python -m method.lightfair.generate \
+  --config "$CONFIG" \
+  --output-dir "$RUN_DIR" \
+  --checkpoint-dir "$RUN_DIR/checkpoint" \
+  --methods sd lightfair \
+  --images-per-prompt "$IMAGES_PER_PROMPT" \
+  --num-inference-steps "$STEPS" \
+  --height "$HEIGHT" \
+  --width "$WIDTH"
+
+bash scripts/evaluate.sh "$RUN_DIR"

@@ -15,7 +15,12 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-05-29 00:00] - none
+- Read the paper and extracted the LightFair training objective, two-stage
+  sampling rule, attributes, prompts, hyperparameters, and reported metrics.
+- Confirmed the official code release is not runnable yet.
+- Implemented the initial standalone LightFair reproduction and prepared a
+  smoke job.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

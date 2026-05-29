@@ -18,7 +18,6 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+CONFIG="${CONFIG:-data/configs/lightfair_gender_small.json}" \
+RUN_DIR="${RUN_DIR:-runs/lightfair}" \
+bash scripts/method.sh

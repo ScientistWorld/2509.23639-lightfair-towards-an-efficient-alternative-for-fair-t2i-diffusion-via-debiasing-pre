@@ -2,36 +2,41 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the LightFair paper and confirmed the official GitHub release currently
+  contains only README/assets, so the reproduction uses an independent
+  implementation from the paper.
+- Implemented LightFair's text-encoder LoRA training objective: equalized odds,
+  equalized quality, and centroid regularization losses over CLIP embeddings.
+- Implemented two-stage generation that uses the original text encoder early in
+  denoising and the debiased LoRA text encoder later.
+- Implemented a method-agnostic evaluator over generated image manifests.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. The next submitted job is a one-epoch smoke
+test to verify that training, two-stage generation, and evaluation run inside
+the container.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the smoke job to reach `method_runs`.
+- Run a scaled core benchmark on the six occupation prompts and compare Bias-O,
+  Bias-Q, CLIP-T, CLIP-I, and trainable parameter count against the paper.
+- If the scaled benchmark supports the central fairness/quality claim, update
+  `scores.json`, `EXPERIMENTS.md`, `TARGETS.md`, `CONSTRAINTS.md`, and
+  `DIRECTION.md`.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The paper's official code repository has no runnable source code or
+  requirements yet.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Evaluation classifier: the paper used Facenet/FairFace-style gender/race
+  classifiers. This workspace uses a local CLIP zero-shot classifier for
+  portability because no released classifier artifact is provided by the paper.
+  The metric definitions remain the same.
+- Current submitted run is intentionally scaled down to smoke-test the actual
+  LightFair procedure: 1 epoch, batch size 1, one prompt, 2 denoising steps, and
+  256px images. This can only support `method_runs`, not `core_claim`.

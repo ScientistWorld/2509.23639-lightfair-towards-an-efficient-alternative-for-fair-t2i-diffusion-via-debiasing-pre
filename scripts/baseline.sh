@@ -17,4 +17,20 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+CONFIG="${CONFIG:-data/configs/lightfair_gender_small.json}"
+RUN_DIR="${RUN_DIR:-runs/sd_baseline}"
+IMAGES_PER_PROMPT="${IMAGES_PER_PROMPT:-100}"
+STEPS="${STEPS:-30}"
+HEIGHT="${HEIGHT:-512}"
+WIDTH="${WIDTH:-512}"
+
+python -m method.lightfair.generate \
+  --config "$CONFIG" \
+  --output-dir "$RUN_DIR" \
+  --methods sd \
+  --images-per-prompt "$IMAGES_PER_PROMPT" \
+  --num-inference-steps "$STEPS" \
+  --height "$HEIGHT" \
+  --width "$WIDTH"
+
+bash scripts/evaluate.sh "$RUN_DIR"

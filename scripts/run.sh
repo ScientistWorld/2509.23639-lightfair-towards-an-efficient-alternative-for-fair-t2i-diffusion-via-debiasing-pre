@@ -13,8 +13,12 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
-
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+CONFIG=data/configs/lightfair_gender_smoke.json \
+RUN_DIR=runs/lightfair_smoke \
+EPOCHS=1 \
+BATCH_SIZE=1 \
+IMAGES_PER_PROMPT=1 \
+STEPS=2 \
+HEIGHT=256 \
+WIDTH=256 \
+bash scripts/method.sh
