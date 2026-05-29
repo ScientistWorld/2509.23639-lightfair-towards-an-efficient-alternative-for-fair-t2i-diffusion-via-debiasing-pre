@@ -18,5 +18,10 @@
 - Found that the previous implementation omitted LightFair's Adaptive Foreground Extraction step before CLIP image centroid computation.
 - Added CLIP patch/text cross-attention foreground highlighting to the training path; a new benchmark run is required before restoring `core_claim`.
 
+### [2026-05-29 01:47] - method_runs
+- Job `b21af5b5-d0d` confirmed that the AFE training path runs and writes foreground-highlighted training samples.
+- The AFE-enabled benchmark improved Bias-O but not Bias-Q or CLIP-T, so the current milestone remains `method_runs`.
+- Adjusted the AFE salience temperature and submitted a larger reduced-scale benchmark before reconsidering `core_claim`.
+
 ## Stop Justification
-- Not stopped. A new GPU job is being submitted to regenerate the core benchmark after the AFE fix.
+- Not stopped. A larger GPU job is being submitted to regenerate the core benchmark after the AFE salience fix.

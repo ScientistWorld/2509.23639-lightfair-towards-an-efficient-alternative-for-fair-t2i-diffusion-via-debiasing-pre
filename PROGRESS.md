@@ -35,10 +35,16 @@
 - Core benchmark scores now validate: SD has Bias-O 0.500, Bias-Q 1.323, and
   CLIP-T 18.624; LightFair has Bias-O 0.417, Bias-Q 0.657, CLIP-T 18.739,
   CLIP-I 96.025, and 3.6864M trainable parameters.
+- Job `b21af5b5-d0d` completed the first AFE-enabled core run and saved
+  foreground-highlighted training samples, confirming that the paper's AFE
+  computation executes. The run improved Bias-O from 0.500 to 0.458, but did
+  not yet reproduce the full claim because Bias-Q moved from 1.323 to 1.329
+  and CLIP-T moved from 18.624 to 18.610.
 
 ## Remaining
 
-- A new core benchmark with adaptive foreground extraction is pending.
+- A larger AFE-enabled benchmark is pending after fixing the salience
+  temperature and increasing the reduced-scale training budget.
 - Higher milestones would require broader coverage: additional prompt settings,
   race or age attributes, larger image counts, or closer-to-paper training
   scale.
@@ -57,6 +63,10 @@
 - Continuation audit found that the previous training path omitted Adaptive
   Foreground Extraction. This has been fixed in code; old scores predate the
   fix and should be replaced by the next submitted benchmark run.
+- Job `b21af5b5-d0d` showed that the first AFE implementation was too weak at
+  this scale: normalized CLIP patch/text logits were divided by sqrt(d), which
+  makes the softmax salience map close to uniform. The foreground extractor now
+  uses a cosine-similarity temperature and a less destructive background floor.
 
 ## Deviations from Paper
 

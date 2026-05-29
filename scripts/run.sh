@@ -14,11 +14,11 @@ set -e
 cd /home/user
 
 CONFIG=data/configs/lightfair_gender_small.json \
-RUN_DIR=runs/lightfair_core \
-EPOCHS=20 \
-BATCH_SIZE=3 \
-IMAGES_PER_PROMPT=8 \
-STEPS=8 \
+RUN_DIR=runs/lightfair_core_afe_scaled \
+EPOCHS=80 \
+BATCH_SIZE=8 \
+IMAGES_PER_PROMPT=12 \
+STEPS=12 \
 HEIGHT=256 \
 WIDTH=256 \
 bash scripts/method.sh

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run the six-occupation LightFair benchmark after adding Adaptive Foreground Extraction to the training path; expect to restore core_claim if Bias-O/Bias-Q improve over SD while preserving CLIP-T."
+notes: "Run a larger AFE-enabled six-occupation LightFair benchmark after fixing foreground salience temperature; goal is to restore core_claim by improving Bias-O and Bias-Q over SD while preserving CLIP-T."

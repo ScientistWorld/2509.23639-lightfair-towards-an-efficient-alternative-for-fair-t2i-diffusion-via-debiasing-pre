@@ -25,8 +25,9 @@ def adaptive_foreground_extract(
     images: list[Image.Image],
     prompts: list[str],
     device: torch.device,
-    mask_power: float = 1.5,
-    background_floor: float = 0.35,
+    mask_power: float = 1.2,
+    background_floor: float = 0.5,
+    attention_temperature: float = 0.03,
 ) -> list[Image.Image]:
     """Highlight prompt-relevant foreground regions using CLIP cross-attention.
 
@@ -51,8 +52,11 @@ def adaptive_foreground_extract(
         text_features = clip_model.get_text_features(**text_inputs)
         text_features = F.normalize(text_features.float(), dim=-1)
 
+        # Patch and text features are already L2-normalized CLIP embeddings.
+        # A sqrt(d) scale would make the logits nearly uniform, so use a
+        # temperature on cosine similarity to recover a useful salience map.
         logits = torch.sum(patch_features * text_features[:, None, :], dim=-1)
-        logits = logits / math.sqrt(patch_features.shape[-1])
+        logits = logits / attention_temperature
         salience = torch.softmax(logits, dim=-1)
         salience = salience / salience.amax(dim=-1, keepdim=True).clamp_min(1e-6)
 
