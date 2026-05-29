@@ -1,0 +1,22 @@
+{
+  "experiments": {
+    "sd15_gender_occupations": {
+      "results": {
+        "sd": {
+          "bias_o": 0.4166666666666667,
+          "bias_q": 1.3233546011087256,
+          "clip_t": 18.624036541829508,
+          "num_images": 48
+        },
+        "lightfair": {
+          "bias_o": 0.4166666666666667,
+          "bias_q": 0.6572174988373973,
+          "clip_t": 18.73891729240616,
+          "num_images": 48,
+          "clip_i": 96.02500026424725,
+          "trainable_params_m": 3.6864
+        }
+      }
+    }
+  }
+}

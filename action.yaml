@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Retry smoke test after fixing LightFair two-stage classifier-free-guidance embedding shapes; expected to establish method_runs if it completes."
+test: false
+milestone: method_runs
+notes: "Run scaled six-occupation LightFair benchmark with 20 epochs, 8 denoising steps, and 8 images per prompt to evaluate the core fairness/quality claim."
