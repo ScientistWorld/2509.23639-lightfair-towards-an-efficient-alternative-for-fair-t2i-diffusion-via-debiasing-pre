@@ -49,4 +49,4 @@
   alignment.
 
 ## Stop Justification
-- Not stopped.
+- Completed at milestone `core_claim`.

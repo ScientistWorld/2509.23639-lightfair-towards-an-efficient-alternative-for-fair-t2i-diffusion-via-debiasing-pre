@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Run scaled six-occupation LightFair benchmark with 20 epochs, 8 denoising steps, and 8 images per prompt to evaluate the core fairness/quality claim."
+milestone: core_claim
+notes: "Reproduced LightFair's core claim at reduced scale: six-occupation benchmark shows lower Bias-O and Bias-Q with maintained CLIP-T and lightweight trainable parameters; environment, scoring, and docs are packaged."
