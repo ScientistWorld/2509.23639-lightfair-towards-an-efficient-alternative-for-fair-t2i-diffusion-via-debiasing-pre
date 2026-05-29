@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Core claim reproduced and validated: LightFair improves Bias-O and Bias-Q over SD on the six-occupation benchmark while preserving CLIP-T and the low trainable-parameter constraint."
+milestone: method_runs
+notes: "Run the six-occupation LightFair benchmark after adding Adaptive Foreground Extraction to the training path; expect to restore core_claim if Bias-O/Bias-Q improve over SD while preserving CLIP-T."

@@ -13,9 +13,9 @@ from peft import LoraConfig, get_peft_model
 from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
 
+from method.lightfair.foreground import adaptive_foreground_extract
 from method.lightfair.losses import lightfair_loss, normalized_pooled_text
 from method.lightfair.prompts import render_prompt
-from method.lightfair.two_stage_pipeline import temporary_text_encoder
 
 
 def parse_args():
@@ -36,6 +36,7 @@ def parse_args():
     parser.add_argument("--dtype", choices=["float16", "float32"], default="float16")
     parser.add_argument("--save-every", type=int, default=20)
     parser.add_argument("--max-train-occupations", type=int, default=0)
+    parser.add_argument("--disable-foreground-extraction", action="store_true")
     return parser.parse_args()
 
 
@@ -109,8 +110,10 @@ def main():
         epoch_losses = []
         for occupation in occupations:
             attr_images = []
+            attr_prompts = []
             for attribute in cfg["attributes"]:
                 prompt = render_prompt(cfg["prompt_template_attribute"], occupation, attribute)
+                attr_prompts.append(prompt)
                 with torch.no_grad():
                     images = pipe(
                         prompt,
@@ -127,8 +130,21 @@ def main():
                         image.save(sample_dir / f"epoch{epoch:03d}_{occupation}_{attribute}_{idx}.png")
 
             image_centroids = []
-            for images in attr_images:
-                image_emb = encode_images(clip_model, clip_processor, images, device)
+            for attr_index, (prompt, images) in enumerate(zip(attr_prompts, attr_images)):
+                centroid_images = images
+                if not args.disable_foreground_extraction:
+                    centroid_images = adaptive_foreground_extract(
+                        clip_model,
+                        clip_processor,
+                        images,
+                        [prompt] * len(images),
+                        device,
+                    )
+                    if epoch == 1:
+                        attribute = cfg["attributes"][attr_index]
+                        for idx, image in enumerate(centroid_images[:2]):
+                            image.save(sample_dir / f"epoch{epoch:03d}_{occupation}_{attribute}_{idx}_afe.png")
+                image_emb = encode_images(clip_model, clip_processor, centroid_images, device)
                 image_centroids.append(image_emb.mean(dim=0))
             image_centroids = torch.stack(image_centroids, dim=0)
 

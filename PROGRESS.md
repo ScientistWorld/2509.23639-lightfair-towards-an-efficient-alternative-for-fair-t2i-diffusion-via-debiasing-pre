@@ -7,6 +7,9 @@
   implementation from the paper.
 - Implemented LightFair's text-encoder LoRA training objective: equalized odds,
   equalized quality, and centroid regularization losses over CLIP embeddings.
+- Added the paper's adaptive foreground extraction step before image-centroid
+  calculation, using CLIP patch/text cross-attention to highlight
+  prompt-relevant foreground regions.
 - Implemented two-stage generation that uses the original text encoder early in
   denoising and the debiased LoRA text encoder later.
 - Implemented a method-agnostic evaluator over generated image manifests.
@@ -35,7 +38,7 @@
 
 ## Remaining
 
-- Reproduction is complete at `core_claim`.
+- A new core benchmark with adaptive foreground extraction is pending.
 - Higher milestones would require broader coverage: additional prompt settings,
   race or age attributes, larger image counts, or closer-to-paper training
   scale.
@@ -51,6 +54,9 @@
 - Job `200c0c4f-ec3` exposed a scoring contract bug: `num_images` was useful
   run metadata but not a reference metric. It has been removed from
   `scores.json` output.
+- Continuation audit found that the previous training path omitted Adaptive
+  Foreground Extraction. This has been fixed in code; old scores predate the
+  fix and should be replaced by the next submitted benchmark run.
 
 ## Deviations from Paper
 

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -13,6 +13,10 @@
 - Reproduced the central claim at reduced scale: LightFair improved Bias-O from 0.500 to 0.417, improved Bias-Q from 1.323 to 0.657, preserved CLIP-T, and used 3.6864M trainable parameters.
 - `python validate.py --compare` passes, including scoring structure, evaluation separation, and shared-path checks.
 
+### [2026-05-29 01:32] - method_runs
+- Continuation audit reset the active milestone to `method_runs`.
+- Found that the previous implementation omitted LightFair's Adaptive Foreground Extraction step before CLIP image centroid computation.
+- Added CLIP patch/text cross-attention foreground highlighting to the training path; a new benchmark run is required before restoring `core_claim`.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
-- Higher milestones would require broader coverage across more attributes, more prompts, or closer-to-paper image counts and training scale.
+- Not stopped. A new GPU job is being submitted to regenerate the core benchmark after the AFE fix.
