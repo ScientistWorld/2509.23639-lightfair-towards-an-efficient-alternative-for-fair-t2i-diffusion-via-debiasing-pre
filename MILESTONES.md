@@ -23,5 +23,10 @@
 - The AFE-enabled benchmark improved Bias-O but not Bias-Q or CLIP-T, so the current milestone remains `method_runs`.
 - Adjusted the AFE salience temperature and submitted a larger reduced-scale benchmark before reconsidering `core_claim`.
 
+### [2026-05-29 01:58] - method_runs
+- Job `9a6bbde5-2c5` completed the corrected AFE run and passed `python validate.py --compare`.
+- LightFair improved Bias-Q from 0.031 to 0.013 but did not improve Bias-O over this run's SD baseline, so `core_claim` is still not restored.
+- The next submission keeps the paper's loss weights and tau value, while increasing training to 160 epochs and batch size 16 to better approximate attribute centroids.
+
 ## Stop Justification
-- Not stopped. A larger GPU job is being submitted to regenerate the core benchmark after the AFE salience fix.
+- Not stopped. A more faithful GPU job is being submitted to regenerate the core benchmark with larger centroid batches and 160 epochs.

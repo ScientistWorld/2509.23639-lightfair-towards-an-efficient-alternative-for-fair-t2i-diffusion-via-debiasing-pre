@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run a larger AFE-enabled six-occupation LightFair benchmark after fixing foreground salience temperature; goal is to restore core_claim by improving Bias-O and Bias-Q over SD while preserving CLIP-T."
+notes: "Run a more faithful AFE-enabled six-occupation LightFair benchmark with 160 epochs and larger centroid batches; goal is to restore core_claim by improving Bias-O and Bias-Q over SD while preserving CLIP-T."

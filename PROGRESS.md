@@ -40,11 +40,17 @@
   computation executes. The run improved Bias-O from 0.500 to 0.458, but did
   not yet reproduce the full claim because Bias-Q moved from 1.323 to 1.329
   and CLIP-T moved from 18.624 to 18.610.
+- Job `9a6bbde5-2c5` completed a larger AFE-enabled run with the corrected
+  salience temperature. It improved Bias-Q from 0.031 to 0.013 and retained
+  the 3.6864M-parameter LoRA constraint, but Bias-O moved from 0.167 to 0.222
+  and CLIP-T moved from 18.355 to 18.103, so it still does not restore the
+  full core claim.
 
 ## Remaining
 
-- A larger AFE-enabled benchmark is pending after fixing the salience
-  temperature and increasing the reduced-scale training budget.
+- A more faithful AFE-enabled benchmark is pending with 160 training epochs
+  and a larger centroid batch size, following the paper's hyperparameter
+  ablation that smaller epoch/batch settings under-debias.
 - Higher milestones would require broader coverage: additional prompt settings,
   race or age attributes, larger image counts, or closer-to-paper training
   scale.
@@ -67,6 +73,10 @@
   this scale: normalized CLIP patch/text logits were divided by sqrt(d), which
   makes the softmax salience map close to uniform. The foreground extractor now
   uses a cosine-similarity temperature and a less destructive background floor.
+- Job `9a6bbde5-2c5` showed a reduced-scale tradeoff rather than the target
+  joint improvement: quality fairness improved, but occupational odds did not.
+  The next run increases the centroid batch and epoch count instead of changing
+  the paper's loss weights away from the reported defaults.
 
 ## Deviations from Paper
 

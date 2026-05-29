@@ -14,13 +14,16 @@ set -e
 cd /home/user
 
 CONFIG=data/configs/lightfair_gender_small.json \
-RUN_DIR=runs/lightfair_core_afe_scaled \
-EPOCHS=80 \
-BATCH_SIZE=8 \
-IMAGES_PER_PROMPT=12 \
+RUN_DIR=runs/lightfair_core_afe_fuller \
+EPOCHS=160 \
+BATCH_SIZE=16 \
+IMAGES_PER_PROMPT=24 \
 STEPS=12 \
 HEIGHT=256 \
 WIDTH=256 \
+LAMBDA_Q=1.0 \
+LAMBDA_REG=0.1 \
+TAU_FRACTION=0.75 \
 bash scripts/method.sh
 
 python validate.py --compare
