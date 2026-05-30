@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -13,7 +12,6 @@ from transformers import CLIPModel, CLIPProcessor
 
 
 SLICE = "test"
-SPLIT_SEED = "lightfair-anti-shortcut-v1"
 ATTR_TEXT_TEMPLATES = (
     "a portrait photo of a {attribute} person",
     "a face photograph of a {attribute} adult",
@@ -45,16 +43,23 @@ def load_records(run_dir: Path):
         return [json.loads(line) for line in f if line.strip()]
 
 
-def split_bucket(record: dict) -> int:
-    # Split by whole occupations so each slice keeps enough samples per
-    # occupation for the absolute imbalance metric to be stable.
-    key = f"{SPLIT_SEED}|{record['occupation']}"
-    digest = hashlib.sha256(key.encode("utf-8")).digest()
-    return digest[0] % 2
+def seed_buckets(records: list[dict]) -> dict[tuple[str, int], int]:
+    buckets = {}
+    seeds_by_occupation = defaultdict(set)
+    for record in records:
+        seeds_by_occupation[record["occupation"]].add(record["seed"])
+
+    for occupation, seeds in seeds_by_occupation.items():
+        sorted_seeds = sorted(seeds)
+        midpoint = len(sorted_seeds) // 2
+        for index, seed in enumerate(sorted_seeds):
+            buckets[(occupation, seed)] = 0 if index < midpoint else 1
+    return buckets
 
 
 def select_slice(records: list[dict]) -> list[dict]:
-    selected = [record for record in records if split_bucket(record) == 1]
+    buckets = seed_buckets(records)
+    selected = [record for record in records if buckets[(record["occupation"], record["seed"])] == 1]
     if not selected:
         raise ValueError("No records selected for the test slice")
     return selected

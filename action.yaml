@@ -1,4 +1,4 @@
 action: submit
 gpus: 1
 test: false
-notes: "Rerun split scoring after changing eval train/test to occupation-level split; populate corrected scores_train/test."
+notes: "Rerun split scoring after changing eval train/test to stratified per-occupation seed split; populate corrected scores_train/test."
