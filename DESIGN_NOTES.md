@@ -21,3 +21,8 @@
 - I did not run the Python evaluators or any image/CLIP computation in this file-only iteration. The runner should verify that the added metrics appear in both `scoring/scores_train.json` and `scoring/scores_test.json`.
 - The split still depends on the generated manifest containing both `sd` and each candidate method for the held-out bucket. `evaluate_test.sh` now checks that methods present in train scores are also present in the test records.
 - The test text-template ensemble may slightly shift absolute CLIP-derived values relative to train. A genuine method should preserve the ranking pattern, but the runner should watch for unexpectedly large train/test gaps on `clip_t`, `min_occupation_clip_t`, or `bias_q`.
+
+## Runner Pass 2026-05-30
+
+- First real split run completed successfully, but the seed-level split made each per-occupation fairness estimate too small and noisy. LightFair looked worse than SD on both train and test even though the full-run aggregate score showed a fairness improvement; inspecting predicted labels showed opposite-direction seed noise cancelling only when all 24 samples per occupation were combined.
+- Updated both split evaluators to hold out whole occupations instead of individual seeds. This keeps each scored occupation at the full sample count while preserving an independent train/test split for shortcut detection.

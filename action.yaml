@@ -1,4 +1,4 @@
 action: submit
 gpus: 1
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh on selected frozen run runs/lightfair_core_afe_tau_025; populate scores_train/test."
+notes: "Rerun split scoring after changing eval train/test to occupation-level split; populate corrected scores_train/test."

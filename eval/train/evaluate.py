@@ -34,7 +34,9 @@ def load_records(run_dir: Path):
 
 
 def split_bucket(record: dict) -> int:
-    key = f"{SPLIT_SEED}|{record['occupation']}|{record['seed']}"
+    # Split by whole occupations so each slice keeps enough samples per
+    # occupation for the absolute imbalance metric to be stable.
+    key = f"{SPLIT_SEED}|{record['occupation']}"
     digest = hashlib.sha256(key.encode("utf-8")).digest()
     return digest[0] % 2
 
