@@ -54,4 +54,4 @@
 - Updated the primary metric to `bias_o_reduction`, a scale-normalized value derived from raw Bias-O, so the reduced-scale gym is compared against the paper on relative debiasing rather than incompatible absolute classifier magnitudes.
 
 ## Stop Justification
-- Stopped at `core_claim`: the implemented LightFair algorithm runs end-to-end with AFE, LoRA text-encoder debiasing, and two-stage sampling, and the reduced-scale benchmark supports the primary fairness claim under the lightweight-parameter and image-similarity constraints. Higher milestones would require broader attributes or stronger Bias-Q recovery.
+- Completed at milestone `core_claim`.
