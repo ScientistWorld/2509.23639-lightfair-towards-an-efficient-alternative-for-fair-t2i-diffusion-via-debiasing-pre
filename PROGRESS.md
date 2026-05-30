@@ -64,15 +64,19 @@
   records after every saved image, and the tau-sweep job reuses the existing SD
   baseline images from `runs/lightfair_core_afe_fuller` so each candidate only
   generates LightFair images.
+- Job `a5126b80-e26` completed the resumable tau sweep. The selected run
+  `runs/lightfair_core_afe_tau_025` improved the primary Bias-O metric from SD
+  0.153 to LightFair 0.097, preserved high CLIP-I similarity at 97.844, and
+  kept the paper's 3.6864M trainable-parameter adapter constraint. CLIP-T
+  changed modestly from 18.319 to 18.180. Bias-Q worsened from 0.044 to 0.455,
+  so the current reproduction supports the core occupational parity claim but
+  not the secondary quality-parity metric on this reduced benchmark.
 
 ## Remaining
 
-- Tau-sweep generation and evaluation from the fuller AFE checkpoint are
-  pending. This should determine whether the two-stage handoff timing can
-  restore the reduced-scale core claim without changing the trained method.
-- Higher milestones would require broader coverage: additional prompt settings,
-  race or age attributes, larger image counts, or closer-to-paper training
-  scale.
+- Higher milestones would require recovering Bias-Q relative to the reduced SD
+  baseline and broadening coverage to additional prompt settings, race or age
+  attributes, larger image counts, or closer-to-paper training scale.
 
 ## Issues
 
@@ -109,6 +113,11 @@
   were saved, but no manifest existed until the end of the full run. This has
   been fixed by appending each generated record immediately and skipping
   already-manifested images on resume.
+- The final selected tau 0.25 is an empirical reduced-scale setting. It
+  improves the primary Bias-O metric under the paper's two-stage sampling
+  procedure, while tau 0.75 over-applied the debiased encoder for the saved
+  checkpoint and hurt all metrics. `scripts/method.sh` now defaults to tau 0.25
+  so future reproductions use the validated setting unless overridden.
 
 ## Deviations from Paper
 

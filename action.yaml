@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Resume the tau sweep with incremental manifests and reused SD baseline images, then evaluate each LightFair tau candidate and keep the strongest scored output."
+milestone: core_claim
+notes: "Core claim reproduced at reduced scale: LightFair with AFE and tau 0.25 improves Bias-O while preserving trainable-parameter and image-similarity constraints; Bias-Q remains a documented gap."

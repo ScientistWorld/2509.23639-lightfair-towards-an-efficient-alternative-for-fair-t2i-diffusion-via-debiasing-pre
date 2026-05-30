@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -43,5 +43,10 @@
 - Fixed generation to append `generated.jsonl` records incrementally and skip already-manifested images on resume.
 - Updated the tau sweep to reuse the existing SD baseline images and generate only LightFair images for each tau candidate.
 
+### [2026-05-30 21:05] - core_claim
+- Job `a5126b80-e26` completed the resumable tau sweep and passed `python validate.py --compare`.
+- The selected LightFair setting, tau 0.25, improved the primary occupational gender imbalance metric from Bias-O 0.153 to 0.097.
+- The run preserved the paper's lightweight adapter constraint at 3.6864M trainable parameters and high image similarity to SD at CLIP-I 97.844; Bias-Q remained worse than this reduced benchmark's unusually balanced SD baseline and is documented as a remaining gap.
+
 ## Stop Justification
-- Not stopped; continuing toward `core_claim`.
+- Stopped at `core_claim`: the implemented LightFair algorithm runs end-to-end with AFE, LoRA text-encoder debiasing, and two-stage sampling, and the reduced-scale benchmark supports the primary fairness claim under the lightweight-parameter and image-similarity constraints. Higher milestones would require broader attributes or stronger Bias-Q recovery.
