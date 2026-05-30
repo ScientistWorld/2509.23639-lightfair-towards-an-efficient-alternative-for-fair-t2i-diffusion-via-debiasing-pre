@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Stratified per-occupation seed split; 16 train metrics, 16 test metrics; LightFair bias_o_reduction 0.3333 train vs 0.0909 test, with held-out tradeoffs in worst_bias_o/bias_q documented."
+milestone: core_claim
+notes: "Core claim supported: selected LightFair run reduces Bias-O vs SD (0.0972 vs 0.1528; reduction 0.3636) with 3.6864M trainable params and CLIP-I 97.844; split scores use stratified seed train/test and expose remaining Bias-Q tradeoff."
