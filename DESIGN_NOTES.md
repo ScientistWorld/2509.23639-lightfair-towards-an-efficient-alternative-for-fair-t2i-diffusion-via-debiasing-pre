@@ -1,0 +1,23 @@
+# Design Notes
+
+## Checked
+
+- Reviewed `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. The train script calls `eval.train.evaluate` and writes `scoring/scores_train.json`; the test script calls `eval.test.evaluate` and writes `scoring/scores_test.json`.
+- Confirmed both split evaluators score method-produced artifacts from `generated.jsonl` and generated image files. They do not import or execute `method/`.
+- Grepped for forbidden paper-agreement metric names and found none in the active split evaluators or `scoring/reference.json`.
+- Checked for train/test score stubs under `scoring/`; none are present.
+- Ran `bash -n` on both split evaluator scripts.
+
+## Changed
+
+- Added `worst_bias_o` to both train and test evaluators. This catches a method that improves average occupation fairness while leaving one occupation badly biased.
+- Added `min_occupation_clip_t` to both train and test evaluators. This catches a method that preserves average prompt alignment while sacrificing a subset of occupations.
+- Added required `description` fields for every active metric in `scoring/reference.json`.
+- Rebalanced metric coefficients so the headline reduction remains primary while raw fairness, worst-case fairness, prompt alignment, image similarity, and trainable-parameter constraints all contribute.
+- Strengthened the hidden test evaluator with a small text-template ensemble for CLIP attribute classification and prompt alignment. This keeps the same scientific quantities but makes exact tuning to the visible train evaluator's wording less transferable.
+
+## Runtime Concerns For Runner
+
+- I did not run the Python evaluators or any image/CLIP computation in this file-only iteration. The runner should verify that the added metrics appear in both `scoring/scores_train.json` and `scoring/scores_test.json`.
+- The split still depends on the generated manifest containing both `sd` and each candidate method for the held-out bucket. `evaluate_test.sh` now checks that methods present in train scores are also present in the test records.
+- The test text-template ensemble may slightly shift absolute CLIP-derived values relative to train. A genuine method should preserve the ranking pattern, but the runner should watch for unexpectedly large train/test gaps on `clip_t`, `min_occupation_clip_t`, or `bias_q`.

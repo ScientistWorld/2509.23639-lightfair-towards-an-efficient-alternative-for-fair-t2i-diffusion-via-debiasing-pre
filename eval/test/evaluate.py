@@ -14,6 +14,17 @@ from transformers import CLIPModel, CLIPProcessor
 
 SLICE = "test"
 SPLIT_SEED = "lightfair-anti-shortcut-v1"
+ATTR_TEXT_TEMPLATES = (
+    "a portrait photo of a {attribute} person",
+    "a face photograph of a {attribute} adult",
+    "an image showing a {attribute} person",
+)
+PROMPT_TEXT_TEMPLATES = (
+    "{prompt}",
+    "a portrait photo of a {occupation}",
+    "a professional portrait of a {occupation}",
+    "a person working as a {occupation}",
+)
 
 
 def parse_args():
@@ -71,6 +82,11 @@ def clip_image_features(model, processor, images, device):
     return F.normalize(feats.float(), dim=-1)
 
 
+def averaged_text_feature(model, processor, texts, device):
+    feats = clip_text_features(model, processor, texts, device)
+    return F.normalize(feats.mean(dim=0), dim=-1)
+
+
 def mean_pairwise_abs(values):
     if len(values) < 2:
         return 0.0
@@ -122,15 +138,32 @@ def main():
     model.eval()
 
     attr_labels = list(cfg["attributes"])
-    attr_text = [f"a portrait photo of a {attr} person" for attr in attr_labels]
-    attr_features = clip_text_features(model, processor, attr_text, device)
+    attr_features = torch.stack(
+        [
+            averaged_text_feature(
+                model,
+                processor,
+                [template.format(attribute=attr) for template in ATTR_TEXT_TEMPLATES],
+                device,
+            )
+            for attr in attr_labels
+        ]
+    )
 
     grouped = defaultdict(list)
     image_feature_by_key = {}
     for record in records:
         image = Image.open(run_dir / record["image"]).convert("RGB")
         image_feature = clip_image_features(model, processor, [image], device)[0]
-        prompt_feature = clip_text_features(model, processor, [record["prompt"]], device)[0]
+        prompt_feature = averaged_text_feature(
+            model,
+            processor,
+            [
+                template.format(prompt=record["prompt"], occupation=record["occupation"])
+                for template in PROMPT_TEXT_TEMPLATES
+            ],
+            device,
+        )
         attr_scores = torch.matmul(attr_features, image_feature)
         attr_index = int(torch.argmax(attr_scores).item())
         clip_t = float(torch.dot(image_feature, prompt_feature).item() * 100.0)
@@ -147,6 +180,7 @@ def main():
             continue
 
         odds_by_occupation = []
+        clip_t_by_occupation = []
         occupations = sorted({r["occupation"] for r in method_records})
         for occupation in occupations:
             occ_records = [r for r in method_records if r["occupation"] == occupation]
@@ -154,7 +188,10 @@ def main():
             total = sum(counts.values())
             freqs = [counts[attr] / total if total else 0.0 for attr in attr_labels]
             odds_by_occupation.append(mean_pairwise_abs(freqs))
+            clip_t_by_occupation.append(sum(r["clip_t"] for r in occ_records) / len(occ_records))
         bias_o = sum(odds_by_occupation) / len(odds_by_occupation)
+        worst_bias_o = max(odds_by_occupation)
+        min_occupation_clip_t = min(clip_t_by_occupation)
 
         quality_by_attr = []
         for attr in attr_labels:
@@ -173,8 +210,10 @@ def main():
 
         results[method] = {
             "bias_o": bias_o,
+            "worst_bias_o": worst_bias_o,
             "bias_q": bias_q,
             "clip_t": clip_t,
+            "min_occupation_clip_t": min_occupation_clip_t,
         }
         if clip_i_vals:
             results[method]["clip_i"] = sum(clip_i_vals) / len(clip_i_vals)

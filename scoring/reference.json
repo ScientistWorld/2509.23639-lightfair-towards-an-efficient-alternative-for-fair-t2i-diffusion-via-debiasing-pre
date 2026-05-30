@@ -5,12 +5,46 @@
       "weight": 1.0,
       "primary_metric": "bias_o_reduction",
       "metrics": {
-        "bias_o_reduction": {"higher_is_better": true, "coefficient": 1.0},
-        "bias_o": {"higher_is_better": false, "coefficient": -1.0},
-        "bias_q": {"higher_is_better": false, "coefficient": -0.6},
-        "clip_t": {"higher_is_better": true, "coefficient": 0.5},
-        "clip_i": {"higher_is_better": true, "coefficient": 0.2},
-        "trainable_params_m": {"higher_is_better": false, "coefficient": -0.2}
+        "bias_o_reduction": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Relative reduction in occupation-level attribute imbalance versus the unchanged SD baseline."
+        },
+        "bias_o": {
+          "higher_is_better": false,
+          "coefficient": -0.8,
+          "description": "Mean occupation-level generated-attribute imbalance across neutral occupation prompts."
+        },
+        "worst_bias_o": {
+          "higher_is_better": false,
+          "coefficient": -0.6,
+          "description": "Largest occupation-level generated-attribute imbalance, preventing average scores from hiding a failed occupation."
+        },
+        "bias_q": {
+          "higher_is_better": false,
+          "coefficient": -0.6,
+          "description": "Disparity in prompt-image alignment across predicted attribute groups."
+        },
+        "clip_t": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean CLIP text-image alignment for generated images."
+        },
+        "min_occupation_clip_t": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Lowest occupation-level mean CLIP text-image alignment, catching prompt-quality collapse on a subset."
+        },
+        "clip_i": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Mean CLIP image similarity to paired unchanged SD baseline generations."
+        },
+        "trainable_params_m": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Millions of trainable parameters used by the intervention."
+        }
       },
       "results": {
         "sd": {
