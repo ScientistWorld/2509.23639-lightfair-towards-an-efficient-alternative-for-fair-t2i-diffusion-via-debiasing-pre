@@ -71,6 +71,13 @@
   changed modestly from 18.319 to 18.180. Bias-Q worsened from 0.044 to 0.455,
   so the current reproduction supports the core occupational parity claim but
   not the secondary quality-parity metric on this reduced benchmark.
+- Validation attempt 1 rejected raw Bias-O as the primary metric because the
+  reduced-scale CLIP classifier gives absolute Bias-O values 3-5x lower than
+  the paper's detector-based benchmark. The reference values were verified
+  against Table 1, so the scoring contract now uses `bias_o_reduction` as the
+  primary metric and retains raw Bias-O for inspection. This keeps the gym
+  focused on the paper's central claim, reduction relative to SD, without
+  pretending that reduced-scale absolute values are paper-scale values.
 
 ## Remaining
 

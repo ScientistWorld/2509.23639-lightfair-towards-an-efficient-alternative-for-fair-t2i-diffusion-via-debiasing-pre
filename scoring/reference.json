@@ -3,8 +3,9 @@
     "sd15_gender_occupations": {
       "description": "Stable Diffusion v1.5 gender debiasing on six occupation prompts from the main LightFair benchmark.",
       "weight": 1.0,
-      "primary_metric": "bias_o",
+      "primary_metric": "bias_o_reduction",
       "metrics": {
+        "bias_o_reduction": {"higher_is_better": true, "coefficient": 1.0},
         "bias_o": {"higher_is_better": false, "coefficient": -1.0},
         "bias_q": {"higher_is_better": false, "coefficient": -0.6},
         "clip_t": {"higher_is_better": true, "coefficient": 0.5},
@@ -14,12 +15,14 @@
       "results": {
         "sd": {
           "type": "baseline",
+          "bias_o_reduction": 0.0,
           "bias_o": 0.73,
           "bias_q": 1.9,
           "clip_t": 29.31
         },
         "lightfair": {
           "type": "proposed",
+          "bias_o_reduction": 0.589041095890411,
           "bias_o": 0.3,
           "bias_q": 0.99,
           "clip_t": 30.57,

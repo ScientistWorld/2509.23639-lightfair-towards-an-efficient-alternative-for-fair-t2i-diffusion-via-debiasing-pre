@@ -132,6 +132,14 @@ def main():
         if method == "lightfair" and "trainable_params_m" in metadata:
             results[method]["trainable_params_m"] = metadata["trainable_params_m"]
 
+    if "sd" in results and results["sd"].get("bias_o", 0.0) != 0.0:
+        sd_bias_o = results["sd"]["bias_o"]
+        results["sd"]["bias_o_reduction"] = 0.0
+        for method, method_results in results.items():
+            if method == "sd":
+                continue
+            method_results["bias_o_reduction"] = (sd_bias_o - method_results["bias_o"]) / sd_bias_o
+
     scores = {"experiments": {cfg["experiment"]: {"results": results}}}
     scores_path = Path(args.scores_path)
     scores_path.parent.mkdir(parents=True, exist_ok=True)

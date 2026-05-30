@@ -3,11 +3,13 @@
     "sd15_gender_occupations": {
       "results": {
         "sd": {
+          "bias_o_reduction": 0.0,
           "bias_o": 0.15277777777777776,
           "bias_q": 0.04362569521849835,
           "clip_t": 18.319349456578493
         },
         "lightfair": {
+          "bias_o_reduction": 0.36363636363636365,
           "bias_o": 0.09722222222222221,
           "bias_q": 0.45522784987817033,
           "clip_t": 18.179970120804178,

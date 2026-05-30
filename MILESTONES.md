@@ -48,5 +48,10 @@
 - The selected LightFair setting, tau 0.25, improved the primary occupational gender imbalance metric from Bias-O 0.153 to 0.097.
 - The run preserved the paper's lightweight adapter constraint at 3.6864M trainable parameters and high image similarity to SD at CLIP-I 97.844; Bias-Q remained worse than this reduced benchmark's unusually balanced SD baseline and is documented as a remaining gap.
 
+### [2026-05-30 21:15] - core_claim
+- Validation attempt 1 flagged raw Bias-O magnitudes as inconsistent with the paper-scale detector benchmark.
+- Re-read Table 1 and kept the verified paper values in `reference.json`.
+- Updated the primary metric to `bias_o_reduction`, a scale-normalized value derived from raw Bias-O, so the reduced-scale gym is compared against the paper on relative debiasing rather than incompatible absolute classifier magnitudes.
+
 ## Stop Justification
 - Stopped at `core_claim`: the implemented LightFair algorithm runs end-to-end with AFE, LoRA text-encoder debiasing, and two-stage sampling, and the reduced-scale benchmark supports the primary fairness claim under the lightweight-parameter and image-similarity constraints. Higher milestones would require broader attributes or stronger Bias-Q recovery.

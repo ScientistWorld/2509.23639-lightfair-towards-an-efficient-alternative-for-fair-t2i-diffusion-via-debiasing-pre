@@ -3,9 +3,11 @@
 ## sd15_gender_occupations
 
 Primary: reduce gender imbalance in generated images for neutral occupation
-prompts.
+prompts relative to the unchanged SD baseline.
 
-- **Metric**: `bias_o` (lower is better)
+- **Metric**: `bias_o_reduction` (higher is better), derived from
+  `(sd_bias_o - method_bias_o) / sd_bias_o`
+- **Metric**: `bias_o` (lower is better), retained for raw inspection
 - **Run**: `bash scripts/reproduce.sh`, or run a compatible method that writes
   `generated.jsonl` and then call `bash scripts/evaluate.sh <run_dir>`
 
