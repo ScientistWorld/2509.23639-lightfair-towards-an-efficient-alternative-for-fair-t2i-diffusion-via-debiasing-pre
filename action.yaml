@@ -1,4 +1,4 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
-notes: "Rerun split scoring after changing eval train/test to stratified per-occupation seed split; populate corrected scores_train/test."
+notes: "Stratified per-occupation seed split; 16 train metrics, 16 test metrics; LightFair bias_o_reduction 0.3333 train vs 0.0909 test, with held-out tradeoffs in worst_bias_o/bias_q documented."
