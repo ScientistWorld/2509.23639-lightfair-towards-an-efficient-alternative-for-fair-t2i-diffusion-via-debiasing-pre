@@ -3,22 +3,22 @@
     "sd15_gender_occupations": {
       "results": {
         "sd": {
-          "bias_o": 0.08333333333333331,
-          "worst_bias_o": 0.08333333333333331,
-          "bias_q": 0.7199730675192875,
-          "clip_t": 19.22154604560799,
-          "min_occupation_clip_t": 18.47771859417359,
+          "bias_o": 0.3055555555555555,
+          "worst_bias_o": 0.5,
+          "bias_q": 1.0709925687118584,
+          "clip_t": 18.79052304559284,
+          "min_occupation_clip_t": 17.364488293727238,
           "bias_o_reduction": 0.0
         },
         "lightfair": {
-          "bias_o": 0.2222222222222222,
-          "worst_bias_o": 0.3333333333333333,
-          "bias_q": 0.5695232565139818,
-          "clip_t": 19.23283278528187,
-          "min_occupation_clip_t": 18.4566093608737,
-          "clip_i": 97.62800443503592,
+          "bias_o": 0.27777777777777785,
+          "worst_bias_o": 0.6666666666666667,
+          "bias_q": 1.2194132818710663,
+          "clip_t": 18.667856376204227,
+          "min_occupation_clip_t": 17.201360935966175,
+          "clip_i": 97.83302653166983,
           "trainable_params_m": 3.6864,
-          "bias_o_reduction": -1.6666666666666672
+          "bias_o_reduction": 0.09090909090909059
         }
       }
     }
