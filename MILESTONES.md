@@ -29,4 +29,4 @@
 - The next submission keeps the paper's loss weights and tau value, while increasing training to 160 epochs and batch size 16 to better approximate attribute centroids.
 
 ## Stop Justification
-- Not stopped. A more faithful GPU job is being submitted to regenerate the core benchmark with larger centroid batches and 160 epochs.
+- Completed at milestone `core_claim`.
