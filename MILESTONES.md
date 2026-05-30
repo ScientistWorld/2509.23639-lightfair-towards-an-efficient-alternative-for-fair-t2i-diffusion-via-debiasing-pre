@@ -45,6 +45,4 @@
 - Documented remaining gap: Bias-Q worsened on this reduced benchmark, so secondary quality-parity claims are not reproduced.
 
 ## Stop Justification
-- Final verification completed at `core_claim`. Higher milestones would need a
-  larger or paper-default-tau run that also improves the secondary quality
-  parity metric.
+- Completed at milestone `core_claim`.
