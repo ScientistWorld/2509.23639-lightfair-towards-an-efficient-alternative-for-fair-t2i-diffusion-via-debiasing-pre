@@ -51,12 +51,19 @@
   before generation/evaluation wrote `generated.jsonl`, `metadata.json`, and
   updated scores. The next submission reuses that checkpoint for
   generation/evaluation only.
+- Job `6140bac2-6bd` successfully generated and evaluated from the fuller AFE
+  checkpoint. The result did not support the core claim: SD reached Bias-O
+  0.153, Bias-Q 0.044, and CLIP-T 18.319, while LightFair at tau 0.75 reached
+  Bias-O 0.250, Bias-Q 0.354, and CLIP-T 17.920. Because the training
+  checkpoint is valid but the two-stage sampler may be intervening at the
+  wrong reduced-scale handoff point, the next job sweeps tau over 0.10, 0.25,
+  0.50, and 0.75 using the same checkpoint and independent evaluator.
 
 ## Remaining
 
-- Generation and evaluation from the fuller AFE checkpoint are pending. This
-  should determine whether the near-complete 157-epoch checkpoint restores the
-  core claim.
+- Tau-sweep generation and evaluation from the fuller AFE checkpoint are
+  pending. This should determine whether the two-stage handoff timing can
+  restore the reduced-scale core claim without changing the trained method.
 - Higher milestones would require broader coverage: additional prompt settings,
   race or age attributes, larger image counts, or closer-to-paper training
   scale.
@@ -87,6 +94,11 @@
   before the training script's final bookkeeping. `scripts/run.sh` now writes
   the missing metadata from the saved configuration before generating images
   from the checkpoint.
+- Job `6140bac2-6bd` showed that tau 0.75 with the current reduced-step
+  sampler over-applies the debiased encoder for this checkpoint: both fairness
+  and prompt alignment are worse than SD. The next job keeps the checkpoint,
+  prompts, seeds, and evaluator fixed while varying only the LightFair
+  two-stage switch fraction.
 
 ## Deviations from Paper
 

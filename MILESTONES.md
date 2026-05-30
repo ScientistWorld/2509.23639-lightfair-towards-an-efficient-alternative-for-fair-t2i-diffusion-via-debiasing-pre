@@ -33,5 +33,10 @@
 - The fuller AFE training job reached epoch 157/160 and saved a checkpoint, but was cancelled before generation/evaluation completed.
 - Updated `scripts/run.sh` to reuse the fuller checkpoint for generation and independent evaluation.
 
+### [2026-05-30 20:37] - method_runs
+- Job `6140bac2-6bd` completed generation/evaluation from the fuller AFE checkpoint and passed `python validate.py --compare`.
+- The tau 0.75 result regressed against SD on Bias-O, Bias-Q, and CLIP-T, so `core_claim` is not restored.
+- Updated the next job to sweep the LightFair two-stage switch fraction over the same checkpoint and select the strongest independently evaluated run.
+
 ## Stop Justification
 - Not stopped; continuing toward `core_claim`.

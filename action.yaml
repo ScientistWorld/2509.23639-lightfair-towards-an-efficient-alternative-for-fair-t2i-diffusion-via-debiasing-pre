@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: method_runs
-notes: "Generate and evaluate from the saved 157-epoch AFE LightFair checkpoint; training already completed enough to save a checkpoint, and this job only writes metadata, generated images, scores, and validation."
+notes: "Sweep LightFair two-stage tau values over the saved AFE checkpoint, independently evaluate each run, and keep the strongest scored output for the core claim audit."
