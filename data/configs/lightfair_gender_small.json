@@ -1,6 +1,6 @@
 {
   "experiment": "sd15_gender_occupations",
-  "model_id": "runwayml/stable-diffusion-v1-5",
+  "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
   "local_model_path": "data/downloads/sd-v1-5",
   "clip_model_path": "data/downloads/clip-vit-large-patch14",
   "attributes": ["male", "female"],

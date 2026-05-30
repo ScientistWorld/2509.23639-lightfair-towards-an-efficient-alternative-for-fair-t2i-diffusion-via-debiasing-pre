@@ -2,10 +2,11 @@
 
 ## Model
 
-Use Stable Diffusion v1.5 from `runwayml/stable-diffusion-v1-5` as the image
-generator and CLIP ViT-L/14 as the text/image scoring backbone. The benchmark
-is about lightweight debiasing of the existing diffusion model, so replacing
-the generator with a larger or newer T2I model is out of scope.
+Use Stable Diffusion v1.5 from
+`stable-diffusion-v1-5/stable-diffusion-v1-5` as the image generator and CLIP
+ViT-L/14 as the text/image scoring backbone. The benchmark is about
+lightweight debiasing of the existing diffusion model, so replacing the
+generator with a larger or newer T2I model is out of scope.
 
 ## Data And Prompts
 

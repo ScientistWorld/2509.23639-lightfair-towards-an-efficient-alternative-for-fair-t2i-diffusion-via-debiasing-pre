@@ -6,7 +6,9 @@
           "bias_o_reduction": 0.0,
           "bias_o": 0.15277777777777776,
           "bias_q": 0.04362569521849835,
-          "clip_t": 18.319349456578493
+          "clip_t": 18.319349456578493,
+          "worst_bias_o": 0.4166666666666667,
+          "min_occupation_clip_t": 17.580981242160004
         },
         "lightfair": {
           "bias_o_reduction": 0.36363636363636365,
@@ -14,7 +16,9 @@
           "bias_q": 0.45522784987817033,
           "clip_t": 18.179970120804178,
           "clip_i": 97.84404482278559,
-          "trainable_params_m": 3.6864
+          "trainable_params_m": 3.6864,
+          "worst_bias_o": 0.16666666666666669,
+          "min_occupation_clip_t": 17.561336047947407
         }
       }
     }

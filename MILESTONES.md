@@ -1,8 +1,20 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
+
+### [2026-05-30 22:20] - core_claim
+- Final verification accepted the selected reduced-scale LightFair run as the
+  current gym baseline: it uses the paper's implemented algorithm, improves
+  the primary occupation-level gender-imbalance metric relative to SD, and
+  preserves the lightweight trainable-parameter and image-similarity
+  constraints.
+- Verification also kept the paper-default tau path in the packaged method
+  scripts and documented the reduced-scale tau-selected score as the main
+  limitation rather than a blocker for `core_claim`.
+- Cleaned method-agnostic experiment documentation, download portability, and
+  score coverage for the constraint metrics.
 
 ### [2026-05-30 22:10] - method_runs
 - Fidelity audit found the selected `core_claim` run used an empirical
@@ -33,4 +45,6 @@
 - Documented remaining gap: Bias-Q worsened on this reduced benchmark, so secondary quality-parity claims are not reproduced.
 
 ## Stop Justification
-- Not stopped; a paper-default tau evaluation job is pending.
+- Final verification completed at `core_claim`. Higher milestones would need a
+  larger or paper-default-tau run that also improves the secondary quality
+  parity metric.

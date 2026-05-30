@@ -135,7 +135,7 @@ def main():
         }
         if clip_i_vals:
             results[method]["clip_i"] = sum(clip_i_vals) / len(clip_i_vals)
-        if method == "lightfair" and "trainable_params_m" in metadata:
+        if method != "sd" and "trainable_params_m" in metadata:
             results[method]["trainable_params_m"] = metadata["trainable_params_m"]
 
     if "sd" in results and results["sd"].get("bias_o", 0.0) != 0.0:

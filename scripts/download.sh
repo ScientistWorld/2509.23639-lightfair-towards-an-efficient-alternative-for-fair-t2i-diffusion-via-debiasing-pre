@@ -22,7 +22,7 @@ cd "$(dirname "$0")/.."
 mkdir -p data/downloads
 
 if [ ! -e data/downloads/sd-v1-5/unet/diffusion_pytorch_model.fp16.safetensors ]; then
-  uvx --from huggingface_hub hf download runwayml/stable-diffusion-v1-5 \
+  uvx --from huggingface_hub hf download stable-diffusion-v1-5/stable-diffusion-v1-5 \
     --include "model_index.json" "scheduler/*" "tokenizer/*" "feature_extractor/*" \
     --include "text_encoder/config.json" "text_encoder/model.fp16.safetensors" \
     --include "unet/config.json" "unet/diffusion_pytorch_model.fp16.safetensors" \

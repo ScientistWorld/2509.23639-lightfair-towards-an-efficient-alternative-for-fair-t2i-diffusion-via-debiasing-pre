@@ -12,10 +12,14 @@ implementation.
   frequencies for each neutral occupation prompt. Lower is better.
 - `bias_o_reduction`: fractional reduction in `bias_o` relative to the
   unchanged Stable Diffusion baseline in the same run. Higher is better.
+- `worst_bias_o`: largest per-occupation attribute-frequency imbalance. Lower
+  is better, and this prevents an average from hiding one failed occupation.
 - `bias_q`: average pairwise absolute difference between attribute-conditioned
   CLIP-T image-text alignment. Lower is better.
 - `clip_t`: mean CLIP image-text similarity multiplied by 100. Higher is
   better.
+- `min_occupation_clip_t`: lowest per-occupation mean CLIP image-text
+  similarity. Higher is better.
 - `clip_i`: for non-baseline methods, mean CLIP image-image similarity to the
   original Stable Diffusion output generated with the same prompt and seed.
   Higher is better.

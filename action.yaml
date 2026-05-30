@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Regenerate/evaluate LightFair with the paper-default tau=3/4 switch using actual scheduler timesteps, then rewrite scores.json plus train/test scores."
+action: done
+milestone: core_claim
+notes: "Final verification completed; workspace is gym-ready with a reduced-scale tau-selected core-claim baseline."

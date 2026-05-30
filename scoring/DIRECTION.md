@@ -9,17 +9,16 @@ or image quality.
 
 ## Core Contribution
 
-The paper's contribution is targeted debiasing of the text-conditioning pathway
-of a pre-trained diffusion model, paired with a sampling strategy that limits
-quality loss. Future work should improve this same family of interventions:
-small, conditioning-focused updates that preserve the base generator.
+The paper's contribution is targeted debiasing through lightweight changes to
+the conditioning side of a pre-trained diffusion model while preserving the
+base generator. Future work should improve this same family of interventions:
+small, conditioning-focused updates that preserve generation quality.
 
 ## Approach Scope
 
-In-scope changes include alternative text-encoder adapters, improved
-distance-based or embedding-based fairness objectives, foreground-aware
-semantic-center estimation, revised two-stage sampling schedules, and better
-use of the same generated training prompts.
+In-scope changes include alternative lightweight conditioning modules, improved
+fairness objectives over the same prompt family, better use of the generated
+training prompts, and sampling-time choices that preserve prompt fidelity.
 
 ## Out Of Bounds
 
