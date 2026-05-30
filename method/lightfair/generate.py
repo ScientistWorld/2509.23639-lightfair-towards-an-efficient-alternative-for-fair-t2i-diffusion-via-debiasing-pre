@@ -57,12 +57,28 @@ def main():
         debiased_text_encoder = PeftModel.from_pretrained(deepcopy(pipe.text_encoder), args.checkpoint_dir).to(device)
         debiased_text_encoder.eval()
 
+    manifest_path = output_dir / "generated.jsonl"
     records = []
+    seen = set()
+    if manifest_path.exists():
+        with open(manifest_path, "r", encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                record = json.loads(line)
+                image_path = output_dir / record["image"]
+                if image_path.exists():
+                    records.append(record)
+                    seen.add((record["method"], record["occupation"], int(record["seed"])))
+
     for method in args.methods:
         for occupation in cfg["occupations"]:
             prompt = render_prompt(cfg["prompt_template_neutral"], occupation)
             for idx in range(args.images_per_prompt):
                 seed = int(cfg.get("seed", 1234)) + idx + 1000 * cfg["occupations"].index(occupation)
+                key = (method, occupation, seed)
+                if key in seen:
+                    continue
                 generator = torch.Generator(device=device).manual_seed(seed)
                 if method == "sd":
                     image = pipe(
@@ -101,11 +117,9 @@ def main():
                         "image": str(rel_path),
                     }
                 )
+                with open(manifest_path, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(records[-1]) + "\n")
                 print(json.dumps(records[-1]), flush=True)
-
-    with open(output_dir / "generated.jsonl", "w", encoding="utf-8") as f:
-        for record in records:
-            f.write(json.dumps(record) + "\n")
 
 
 if __name__ == "__main__":

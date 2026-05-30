@@ -38,5 +38,10 @@
 - The tau 0.75 result regressed against SD on Bias-O, Bias-Q, and CLIP-T, so `core_claim` is not restored.
 - Updated the next job to sweep the LightFair two-stage switch fraction over the same checkpoint and select the strongest independently evaluated run.
 
+### [2026-05-30 20:57] - method_runs
+- Job `5c983931-def` was killed before completing the first tau candidate and produced no new scores.
+- Fixed generation to append `generated.jsonl` records incrementally and skip already-manifested images on resume.
+- Updated the tau sweep to reuse the existing SD baseline images and generate only LightFair images for each tau candidate.
+
 ## Stop Justification
 - Not stopped; continuing toward `core_claim`.

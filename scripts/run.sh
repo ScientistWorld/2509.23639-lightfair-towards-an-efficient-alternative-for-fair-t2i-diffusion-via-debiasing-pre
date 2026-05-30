@@ -20,16 +20,17 @@ for TAU_FRACTION in "${TAU_VALUES[@]}"; do
   TAU_TAG=${TAU_FRACTION/./}
   RUN_DIR="runs/lightfair_core_afe_tau_${TAU_TAG}"
   RUN_DIRS+=("$RUN_DIR")
-  rm -rf "$RUN_DIR"
   mkdir -p "$RUN_DIR"
 
   RUN_DIR="$RUN_DIR" CONFIG="$CONFIG" TAU_FRACTION="$TAU_FRACTION" STEPS="$STEPS" HEIGHT="$HEIGHT" WIDTH="$WIDTH" python - <<'PY'
 import json
 import os
+import shutil
 from pathlib import Path
 
 config_path = Path(os.environ["CONFIG"])
 run_dir = Path(os.environ["RUN_DIR"])
+base_run = Path("runs/lightfair_core_afe_fuller")
 cfg = json.loads(config_path.read_text(encoding="utf-8"))
 metadata = {
     "config": cfg,
@@ -60,22 +61,42 @@ metadata = {
     "trainable_params_m": 3.6864,
 }
 (run_dir / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+
+manifest_path = run_dir / "generated.jsonl"
+if not manifest_path.exists():
+    sd_records = []
+    with open(base_run / "generated.jsonl", "r", encoding="utf-8") as f:
+        for line in f:
+            record = json.loads(line)
+            if record["method"] == "sd":
+                sd_records.append(record)
+    for record in sd_records:
+        src = base_run / record["image"]
+        dst = run_dir / record["image"]
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if not dst.exists():
+            shutil.copy2(src, dst)
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        for record in sd_records:
+            f.write(json.dumps(record) + "\n")
 PY
 
-  python -m method.lightfair.generate \
-    --config "$CONFIG" \
-    --output-dir "$RUN_DIR" \
-    --checkpoint-dir "$CHECKPOINT_DIR" \
-    --methods sd lightfair \
-    --images-per-prompt "$IMAGES_PER_PROMPT" \
-    --num-inference-steps "$STEPS" \
-    --tau-fraction "$TAU_FRACTION" \
-    --height "$HEIGHT" \
-    --width "$WIDTH"
+  if [ ! -f "$RUN_DIR/scores.json" ]; then
+    python -m method.lightfair.generate \
+      --config "$CONFIG" \
+      --output-dir "$RUN_DIR" \
+      --checkpoint-dir "$CHECKPOINT_DIR" \
+      --methods lightfair \
+      --images-per-prompt "$IMAGES_PER_PROMPT" \
+      --num-inference-steps "$STEPS" \
+      --tau-fraction "$TAU_FRACTION" \
+      --height "$HEIGHT" \
+      --width "$WIDTH"
 
-  python -m eval.evaluate_lightfair \
-    --run-dir "$RUN_DIR" \
-    --scores-path "$RUN_DIR/scores.json"
+    python -m eval.evaluate_lightfair \
+      --run-dir "$RUN_DIR" \
+      --scores-path "$RUN_DIR/scores.json"
+  fi
 done
 
 python -m eval.select_best_tau \

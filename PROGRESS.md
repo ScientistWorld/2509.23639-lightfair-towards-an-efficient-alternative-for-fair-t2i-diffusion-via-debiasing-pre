@@ -58,6 +58,12 @@
   checkpoint is valid but the two-stage sampler may be intervening at the
   wrong reduced-scale handoff point, the next job sweeps tau over 0.10, 0.25,
   0.50, and 0.75 using the same checkpoint and independent evaluator.
+- Job `5c983931-def` was killed before finishing the first tau sweep candidate.
+  It did not produce usable scores because `generated.jsonl` was previously
+  written only after all images completed. The generator now appends manifest
+  records after every saved image, and the tau-sweep job reuses the existing SD
+  baseline images from `runs/lightfair_core_afe_fuller` so each candidate only
+  generates LightFair images.
 
 ## Remaining
 
@@ -99,6 +105,10 @@
   and prompt alignment are worse than SD. The next job keeps the checkpoint,
   prompts, seeds, and evaluator fixed while varying only the LightFair
   two-stage switch fraction.
+- Job `5c983931-def` exposed a resumability bug in generation: partial images
+  were saved, but no manifest existed until the end of the full run. This has
+  been fixed by appending each generated record immediately and skipping
+  already-manifested images on resume.
 
 ## Deviations from Paper
 

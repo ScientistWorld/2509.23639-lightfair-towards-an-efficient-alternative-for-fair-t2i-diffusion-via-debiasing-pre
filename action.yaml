@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Sweep LightFair two-stage tau values over the saved AFE checkpoint, independently evaluate each run, and keep the strongest scored output for the core claim audit."
+notes: "Resume the tau sweep with incremental manifests and reused SD baseline images, then evaluate each LightFair tau candidate and keep the strongest scored output."
