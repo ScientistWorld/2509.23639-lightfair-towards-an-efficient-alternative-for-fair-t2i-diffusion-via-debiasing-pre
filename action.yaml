@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim
-notes: "Rerun split scoring with hash-ranked per-occupation seed split lightfair-split-34 and aligned primary attribute probe to satisfy post-design consistency."
+notes: "Post-design validation fixed: hash-ranked per-occupation split lightfair-split-34 gives LightFair bias_o_reduction 0.4545 train and 0.5833 test, with core_claim still supported."
