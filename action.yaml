@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
-milestone: core_claim
-notes: "Improvements: added worst-case fairness and minimum per-occupation prompt-alignment metrics, completed metric descriptions, and made the held-out CLIP probes less vulnerable to exact visible-metric tuning. Notes: see DESIGN_NOTES.md."
+notes: "Run evaluate_train.sh and evaluate_test.sh on selected frozen run runs/lightfair_core_afe_tau_025; populate scores_train/test."
