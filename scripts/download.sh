@@ -23,13 +23,19 @@ mkdir -p data/downloads
 
 if [ ! -e data/downloads/sd-v1-5/unet/diffusion_pytorch_model.fp16.safetensors ]; then
   uvx --from huggingface_hub hf download runwayml/stable-diffusion-v1-5 \
-    --include "model_index.json" "scheduler/*" "tokenizer/*" "text_encoder/*fp16.safetensors" \
-    --include "unet/*fp16.safetensors" "vae/*fp16.safetensors" "feature_extractor/*" \
+    --include "model_index.json" "scheduler/*" "tokenizer/*" "feature_extractor/*" \
+    --include "text_encoder/config.json" "text_encoder/model.fp16.safetensors" \
+    --include "unet/config.json" "unet/diffusion_pytorch_model.fp16.safetensors" \
+    --include "vae/config.json" "vae/diffusion_pytorch_model.fp16.safetensors" \
     --exclude "*.bin" "*.ckpt" "*non_ema*" "*.onnx" "*.msgpack" \
     --local-dir data/downloads/sd-v1-5
 fi
 
 if [ ! -e data/downloads/clip-vit-large-patch14/config.json ]; then
   uvx --from huggingface_hub hf download openai/clip-vit-large-patch14 \
+    --include "config.json" "preprocessor_config.json" "tokenizer_config.json" \
+    --include "special_tokens_map.json" "vocab.json" "merges.txt" \
+    --include "tokenizer.json" "model.safetensors" \
+    --exclude "*.bin" "*.h5" "*.msgpack" \
     --local-dir data/downloads/clip-vit-large-patch14
 fi
