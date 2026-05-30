@@ -298,6 +298,33 @@ Run `bash scripts/evaluate.sh <run_dir>` to write `scoring/scores.json`.
 
 </details>
 
+### Iteration 7: gpt-5.5 (packager)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 3m | **GPU**: 0.0h
+- **Jobs**: 13 total (8 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-30 21:35] - core_claim
+- Push-forward audit confirmed the workspace already satisfies `core_claim` with the selected reduced-scale LightFair run in `scoring/scores.json`.
+- Core benefit: LightFair reduces occupation-level gender imbalance relative to SD (`bias_o` 0.0972 vs 0.1528; `bias_o_reduction` 0.3636).
+- Core constraints: the method remains a lightweight 3.6864M-parameter text-encoder LoRA intervention and preserves high paired image similarity (`clip_i` 97.844). Prompt alignment changes modestly (`clip_t` 18.180 vs SD 18.319), while the secondary `bias_q` metric remains worse and is not claimed.
+- Updated `action.yaml` to explicitly report `milestone: core_claim` so the end-of-turn signal matches the achieved reproduction milestone.
+
+### [2026-05-30 21:12] - core_claim
+- Continuation audit found the implementation is a real LightFair reproduction: text-encoder LoRA training, Eq. 9-12 distance losses, adaptive foreground extraction, and two-stage sampling are present.
+- Confirmed `eval/` remains method-independent and `python validate.py --compare` passes.
+- Fixed briefing files that still contained scaffold placeholders, then restored the reset milestone to `core_claim`.
+
+### [2026-05-30 21:10] - core_claim
+- Validated the reduced SD v1.5 gender-occupation benchmark with `python validate.py --compare`.
+- Reproduced the core LightFair claim on six occupation prompts: the text-encoder LoRA plus adaptive foreground extraction and two-stage sampling reduced Bias-O from 0.153 for SD to 0.097 for LightFair.
+- Preserved the lightweight intervention constraint with 3.6864M trainable adapter parameters and high CLIP-I similarity of 97.844.
+- Documented remaining gap: Bias-Q worsened on this reduced benchmark, so secondary quality-parity claims are not reproduced.
+
+</details>
+
 
 ---
 

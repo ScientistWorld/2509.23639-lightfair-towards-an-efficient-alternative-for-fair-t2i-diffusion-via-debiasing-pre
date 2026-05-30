@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Post-design validation fixed: hash-ranked per-occupation split lightfair-split-34 gives LightFair bias_o_reduction 0.4545 train and 0.5833 test, with core_claim still supported."
+notes: "Fixed download.sh to fetch all required public model files for a fresh clone; validation passed."
