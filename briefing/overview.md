@@ -1,21 +1,17 @@
 # Overview
-# Overview
 
 LightFair is a lightweight fairness method for text-to-image diffusion models.
 Instead of fine-tuning the full diffusion model or adding an auxiliary network,
 it LoRA-tunes the Stable Diffusion text encoder so neutral person prompts are
-balanced with respect to protected-attribute image centroids in CLIP space. A
-two-stage sampler preserves image quality by using the original text encoder
-early in denoising and the debiased text encoder later.
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+balanced with respect to protected-attribute image centroids in CLIP space.
 
-## Short Summary
+The method estimates attribute centroids from generated attribute-conditioned
+images, optionally suppresses background features with prompt-guided foreground
+extraction, and trains the text encoder with distance constraints for both
+attribute frequency balance and quality parity. A two-stage sampler preserves
+image quality by using the original text encoder early in denoising and the
+debiased text encoder later.
 
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+This workspace reproduces the core gender-occupation claim on a reduced
+Stable Diffusion v1.5 benchmark: LightFair lowers occupation-level Bias-O
+relative to the SD baseline while keeping the intervention lightweight.

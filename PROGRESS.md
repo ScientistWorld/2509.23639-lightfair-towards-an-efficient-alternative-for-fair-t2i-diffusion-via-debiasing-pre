@@ -2,6 +2,9 @@
 
 ## What Works
 
+- Continuation audit on 2026-05-30 confirmed the implementation, evaluation
+  separation, scoring files, and scripts are sufficient to restore
+  `core_claim`; briefing placeholder text was cleaned up during the audit.
 - Read the LightFair paper and confirmed the official GitHub release currently
   contains only README/assets, so the reproduction uses an independent
   implementation from the paper.

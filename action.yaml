@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Reduced-scale LightFair reproduction validates the core claim: LoRA text-encoder debiasing with AFE and two-stage sampling reduces Bias-O versus SD while preserving the lightweight adapter constraint. Secondary Bias-Q remains a documented gap."
+notes: "Continuation audit restored core_claim. Implementation and method-independent evaluation validate; briefing placeholders were cleaned up. Reduced-scale LightFair lowers Bias-O versus SD while preserving the lightweight adapter constraint; secondary Bias-Q remains a documented gap."
