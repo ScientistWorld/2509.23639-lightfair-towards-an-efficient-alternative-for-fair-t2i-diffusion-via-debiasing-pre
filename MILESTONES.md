@@ -28,5 +28,10 @@
 - LightFair improved Bias-Q from 0.031 to 0.013 but did not improve Bias-O over this run's SD baseline, so `core_claim` is still not restored.
 - The next submission keeps the paper's loss weights and tau value, while increasing training to 160 epochs and batch size 16 to better approximate attribute centroids.
 
+### [2026-05-30 20:40] - method_runs
+- Audited the continuation workspace and confirmed the implementation is a real LightFair reproduction: text-encoder LoRA, distance-constrained losses, adaptive foreground extraction, and two-stage sampling are present.
+- The fuller AFE training job reached epoch 157/160 and saved a checkpoint, but was cancelled before generation/evaluation completed.
+- Updated `scripts/run.sh` to reuse the fuller checkpoint for generation and independent evaluation.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Not stopped; continuing toward `core_claim`.

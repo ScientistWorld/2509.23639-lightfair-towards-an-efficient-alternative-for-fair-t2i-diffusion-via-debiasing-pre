@@ -45,12 +45,18 @@
   the 3.6864M-parameter LoRA constraint, but Bias-O moved from 0.167 to 0.222
   and CLIP-T moved from 18.355 to 18.103, so it still does not restore the
   full core claim.
+- Jobs `203552e0-265` and `0fa6cd58-2a2` were duplicate submissions of the
+  fuller AFE benchmark and were cancelled at the one-hour limit. The stronger
+  run reached epoch 157/160 and saved a LoRA checkpoint, but was cancelled
+  before generation/evaluation wrote `generated.jsonl`, `metadata.json`, and
+  updated scores. The next submission reuses that checkpoint for
+  generation/evaluation only.
 
 ## Remaining
 
-- A more faithful AFE-enabled benchmark is pending with 160 training epochs
-  and a larger centroid batch size, following the paper's hyperparameter
-  ablation that smaller epoch/batch settings under-debias.
+- Generation and evaluation from the fuller AFE checkpoint are pending. This
+  should determine whether the near-complete 157-epoch checkpoint restores the
+  core claim.
 - Higher milestones would require broader coverage: additional prompt settings,
   race or age attributes, larger image counts, or closer-to-paper training
   scale.
@@ -77,6 +83,10 @@
   joint improvement: quality fairness improved, but occupational odds did not.
   The next run increases the centroid batch and epoch count instead of changing
   the paper's loss weights away from the reported defaults.
+- The fuller training job did not leave metadata because it was cancelled
+  before the training script's final bookkeeping. `scripts/run.sh` now writes
+  the missing metadata from the saved configuration before generating images
+  from the checkpoint.
 
 ## Deviations from Paper
 

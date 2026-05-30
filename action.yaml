@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: method_runs
-notes: "Run a more faithful AFE-enabled six-occupation LightFair benchmark with 160 epochs and larger centroid batches; goal is to restore core_claim by improving Bias-O and Bias-Q over SD while preserving CLIP-T."
+notes: "Generate and evaluate from the saved 157-epoch AFE LightFair checkpoint; training already completed enough to save a checkpoint, and this job only writes metadata, generated images, scores, and validation."
