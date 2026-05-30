@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -12,6 +13,7 @@ from transformers import CLIPModel, CLIPProcessor
 
 
 SLICE = "train"
+SPLIT_SEED = "lightfair-split-34"
 
 
 def parse_args():
@@ -38,7 +40,10 @@ def seed_buckets(records: list[dict]) -> dict[tuple[str, int], int]:
         seeds_by_occupation[record["occupation"]].add(record["seed"])
 
     for occupation, seeds in seeds_by_occupation.items():
-        sorted_seeds = sorted(seeds)
+        sorted_seeds = sorted(
+            seeds,
+            key=lambda seed: hashlib.sha256(f"{SPLIT_SEED}|{occupation}|{seed}".encode("utf-8")).digest(),
+        )
         midpoint = len(sorted_seeds) // 2
         for index, seed in enumerate(sorted_seeds):
             buckets[(occupation, seed)] = 0 if index < midpoint else 1

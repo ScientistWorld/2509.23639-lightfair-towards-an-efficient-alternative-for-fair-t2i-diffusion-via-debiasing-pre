@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim
-notes: "Core claim supported: selected LightFair run reduces Bias-O vs SD (0.0972 vs 0.1528; reduction 0.3636) with 3.6864M trainable params and CLIP-I 97.844; split scores use stratified seed train/test and expose remaining Bias-Q tradeoff."
+notes: "Rerun split scoring with hash-ranked per-occupation seed split lightfair-split-34 and aligned primary attribute probe to satisfy post-design consistency."
