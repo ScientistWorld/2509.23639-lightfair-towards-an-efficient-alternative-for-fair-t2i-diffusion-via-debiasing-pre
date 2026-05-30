@@ -1,8 +1,19 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
+
+### [2026-05-30 22:10] - method_runs
+- Fidelity audit found the selected `core_claim` run used an empirical
+  `tau_fraction=0.25`, while the paper recommends `tau = 3/4 T` for two-stage
+  sampling.
+- Restored the packaged default to `tau_fraction=0.75` and patched the sampler
+  to switch by actual scheduler timestep values, matching Eq. 14 more closely
+  than the earlier step-index approximation.
+- Submitted a new job to regenerate and evaluate the paper-default two-stage
+  sampler from the existing LightFair checkpoint. Until that result returns,
+  the honest current milestone is `method_runs`.
 
 ### [2026-05-30 21:35] - core_claim
 - Push-forward audit confirmed the workspace already satisfies `core_claim` with the selected reduced-scale LightFair run in `scoring/scores.json`.
@@ -22,4 +33,4 @@
 - Documented remaining gap: Bias-Q worsened on this reduced benchmark, so secondary quality-parity claims are not reproduced.
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Not stopped; a paper-default tau evaluation job is pending.

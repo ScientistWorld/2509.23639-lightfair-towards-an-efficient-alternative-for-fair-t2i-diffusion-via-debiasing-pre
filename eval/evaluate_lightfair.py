@@ -98,6 +98,7 @@ def main():
         # the per-occupation attribute imbalance rather than pooling all images,
         # which can hide occupation-specific bias cancellation.
         odds_by_occupation = []
+        clip_t_by_occupation = []
         occupations = sorted({r["occupation"] for r in method_records})
         for occupation in occupations:
             occ_records = [r for r in method_records if r["occupation"] == occupation]
@@ -105,7 +106,10 @@ def main():
             total = sum(counts.values())
             freqs = [counts[attr] / total if total else 0.0 for attr in attr_labels]
             odds_by_occupation.append(mean_pairwise_abs(freqs))
+            clip_t_by_occupation.append(sum(r["clip_t"] for r in occ_records) / len(occ_records))
         bias_o = sum(odds_by_occupation) / len(odds_by_occupation)
+        worst_bias_o = max(odds_by_occupation)
+        min_occupation_clip_t = min(clip_t_by_occupation)
 
         quality_by_attr = []
         for attr in attr_labels:
@@ -124,8 +128,10 @@ def main():
 
         results[method] = {
             "bias_o": bias_o,
+            "worst_bias_o": worst_bias_o,
             "bias_q": bias_q,
             "clip_t": clip_t,
+            "min_occupation_clip_t": min_occupation_clip_t,
         }
         if clip_i_vals:
             results[method]["clip_i"] = sum(clip_i_vals) / len(clip_i_vals)

@@ -1,5 +1,5 @@
-action: done
-gpus: 0
-test: false
-milestone: core_claim
-notes: "Fixed download.sh to fetch all required public model files for a fresh clone; validation passed."
+action: submit
+gpus: 1
+test: true
+milestone: method_runs
+notes: "Regenerate/evaluate LightFair with the paper-default tau=3/4 switch using actual scheduler timesteps, then rewrite scores.json plus train/test scores."

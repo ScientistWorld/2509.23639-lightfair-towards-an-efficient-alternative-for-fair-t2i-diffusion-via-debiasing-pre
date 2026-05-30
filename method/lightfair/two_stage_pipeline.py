@@ -30,13 +30,12 @@ def generate_two_stage(
 ):
     """Generate with Eq. 14: original encoder early, debiased encoder late.
 
-    Diffusers timesteps descend from high-noise to low-noise. The paper
-    recommends switching at tau = 3/4 T, so the first 25% of denoising steps
-    use the original encoder and the remaining 75% use the debiased encoder.
+    Diffusers timesteps descend from high-noise to low-noise. The paper defines
+    the switch by the diffusion timestep value, not by inference-step index:
+    use the original encoder for t >= tau and the debiased encoder for t < tau.
     """
     device = pipe._execution_device
     dtype = pipe.unet.dtype
-    cutoff_step = max(0, min(num_inference_steps, int(round((1.0 - tau_fraction) * num_inference_steps))))
     original_embeds, original_negative = pipe.encode_prompt(
         prompt,
         device=device,
@@ -56,6 +55,8 @@ def generate_two_stage(
     do_guidance = guidance_scale > 1.0
     pipe.scheduler.set_timesteps(num_inference_steps, device=device)
     timesteps = pipe.scheduler.timesteps
+    train_timesteps = int(getattr(pipe.scheduler.config, "num_train_timesteps", 1000))
+    tau_timestep = tau_fraction * train_timesteps
     latents = pipe.prepare_latents(
         batch_size=1,
         num_channels_latents=pipe.unet.config.in_channels,
@@ -68,8 +69,8 @@ def generate_two_stage(
     )
 
     with torch.no_grad():
-        for step_index, timestep in enumerate(timesteps):
-            if step_index < cutoff_step:
+        for timestep in timesteps:
+            if float(timestep.detach().cpu()) >= tau_timestep:
                 prompt_embeds = original_embeds
                 negative_embeds = original_negative
             else:

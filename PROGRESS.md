@@ -2,6 +2,11 @@
 
 ## What Works
 
+- Reproduction integrity audit on 2026-05-30 found that the implementation is
+  method-faithful, but the selected reduced-scale `core_claim` score used an
+  empirical `tau_fraction=0.25` rather than the paper-recommended
+  `tau = 3/4 T`. The packaged default has been restored to `0.75`, and the
+  sampler now switches by actual scheduler timestep values as in Eq. 14.
 - Continuation audit on 2026-05-30 confirmed the implementation, evaluation
   separation, scoring files, and scripts are sufficient to restore
   `core_claim`; briefing placeholder text was cleaned up during the audit.
@@ -81,6 +86,10 @@
   primary metric and retains raw Bias-O for inspection. This keeps the gym
   focused on the paper's central claim, reduction relative to SD, without
   pretending that reduced-scale absolute values are paper-scale values.
+- Current submission regenerates `runs/lightfair_core_afe_tau_075_timestep`
+  from the existing checkpoint with paper-default `tau=0.75` and the corrected
+  timestep-based switch, then rewrites `scoring/scores.json`,
+  `scores_train.json`, and `scores_test.json`.
 
 ## Remaining
 
@@ -123,11 +132,11 @@
   were saved, but no manifest existed until the end of the full run. This has
   been fixed by appending each generated record immediately and skipping
   already-manifested images on resume.
-- The final selected tau 0.25 is an empirical reduced-scale setting. It
-  improves the primary Bias-O metric under the paper's two-stage sampling
-  procedure, while tau 0.75 over-applied the debiased encoder for the saved
-  checkpoint and hurt all metrics. `scripts/method.sh` now defaults to tau 0.25
-  so future reproductions use the validated setting unless overridden.
+- The previous selected tau 0.25 was an empirical reduced-scale setting. It
+  improved the primary Bias-O metric, but it is not the paper's recommended
+  default. `scripts/method.sh` now defaults to tau 0.75, and the next job will
+  determine whether the corrected scheduler-timestep switch restores the core
+  claim under the paper-default setting.
 
 ## Deviations from Paper
 

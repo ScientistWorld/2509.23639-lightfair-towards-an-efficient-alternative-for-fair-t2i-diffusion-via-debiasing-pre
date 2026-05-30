@@ -21,7 +21,7 @@ WIDTH="${WIDTH:-512}"
 LR="${LR:-2e-5}"
 LAMBDA_Q="${LAMBDA_Q:-1.0}"
 LAMBDA_REG="${LAMBDA_REG:-0.1}"
-TAU_FRACTION="${TAU_FRACTION:-0.25}"
+TAU_FRACTION="${TAU_FRACTION:-0.75}"
 
 python -m method.lightfair.train \
   --config "$CONFIG" \
