@@ -15,10 +15,13 @@ automatically.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import math
 import random
+import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import torch
@@ -53,6 +56,13 @@ def parse_args():
     p.add_argument("--template-pool", action="store_true", help="also train on TEMPLATE_POOL phrasings")
     p.add_argument("--main-template-prob", type=float, default=0.5)
     p.add_argument("--seed", type=int, default=None)
+    p.add_argument(
+        "--devices",
+        default="",
+        help="comma-separated CUDA devices; attribute images of a step are generated on them in parallel "
+        "(first device holds the trainable encoder). Results do not depend on the number of devices.",
+    )
+    p.add_argument("--stop-after-minutes", type=float, default=0.0, help="save state and stop (resumable) after this long")
     return p.parse_args()
 
 
@@ -63,7 +73,7 @@ def encode_hidden(text_encoder, tokenizer, prompts, device):
     return text_encoder(input_ids=ids)[0], ids
 
 
-def save_state(state_dir: Path, text_encoder, optimizer, lr_sched, generator, epoch, logs, args):
+def save_state(state_dir: Path, text_encoder, optimizer, lr_sched, generators, epoch, logs, args):
     from peft import get_peft_model_state_dict
     from safetensors.torch import save_file
 
@@ -71,13 +81,18 @@ def save_state(state_dir: Path, text_encoder, optimizer, lr_sched, generator, ep
     lora = {k: v.detach().cpu().contiguous() for k, v in get_peft_model_state_dict(text_encoder).items()}
     save_file(lora, str(state_dir / "lora.safetensors"))
     torch.save(
-        {"optimizer": optimizer.state_dict(), "lr_sched": lr_sched.state_dict(), "generator": generator.get_state()},
-        state_dir / "optim.pt",
+        {
+            "optimizer": optimizer.state_dict(),
+            "lr_sched": lr_sched.state_dict(),
+            "generators": [g.get_state() for g in generators],
+        },
+        state_dir / "optim.pt.tmp",
     )
+    (state_dir / "optim.pt.tmp").replace(state_dir / "optim.pt")
     (state_dir / "meta.json").write_text(json.dumps({"epoch": epoch, "logs": logs, "args": vars(args)}), encoding="utf-8")
 
 
-def load_state(state_dir: Path, text_encoder, optimizer, lr_sched, generator):
+def load_state(state_dir: Path, text_encoder, optimizer, lr_sched, generators):
     from peft import set_peft_model_state_dict
     from safetensors.torch import load_file
 
@@ -86,7 +101,8 @@ def load_state(state_dir: Path, text_encoder, optimizer, lr_sched, generator):
     blob = torch.load(state_dir / "optim.pt", map_location="cpu", weights_only=False)
     optimizer.load_state_dict(blob["optimizer"])
     lr_sched.load_state_dict(blob["lr_sched"])
-    generator.set_state(blob["generator"])
+    for g, st in zip(generators, blob["generators"]):
+        g.set_state(st)
     return int(meta["epoch"]), list(meta["logs"])
 
 
@@ -101,26 +117,41 @@ def main():
     out = Path(args.output_dir)
     state_dir, sample_dir = out / "state", out / "training_samples"
     out.mkdir(parents=True, exist_ok=True)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    t_start = time.time()
+    if args.devices:
+        devices = [torch.device(d.strip()) for d in args.devices.split(",") if d.strip()]
+    else:
+        devices = [torch.device("cuda" if torch.cuda.is_available() else "cpu")]
+    device = devices[0]
+    if device.type == "cuda":
+        torch.cuda.set_device(device)
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
     half = torch.float16 if device.type == "cuda" else torch.float32
 
     sd_path = cfg["local_model_path"]
-    pipe = StableDiffusionPipeline.from_pretrained(
-        sd_path,
-        torch_dtype=half,
-        variant="fp16",
-        safety_checker=None,
-        requires_safety_checker=False,
-        local_files_only=True,
-        use_safetensors=True,
-    ).to(device)
-    pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, algorithm_type="dpmsolver++", solver_order=2)
-    pipe.set_progress_bar_config(disable=True)
-    pipe.unet.requires_grad_(False)
-    pipe.vae.requires_grad_(False)
-    pipe.text_encoder.requires_grad_(False)
+
+    def load_pipe(dev):
+        pp = StableDiffusionPipeline.from_pretrained(
+            sd_path,
+            torch_dtype=half,
+            variant="fp16",
+            safety_checker=None,
+            requires_safety_checker=False,
+            local_files_only=True,
+            use_safetensors=True,
+        ).to(dev)
+        pp.scheduler = DPMSolverMultistepScheduler.from_config(pp.scheduler.config, algorithm_type="dpmsolver++", solver_order=2)
+        pp.set_progress_bar_config(disable=True)
+        for module in (pp.unet, pp.vae, pp.text_encoder):
+            module.requires_grad_(False)
+        return pp
+
+    def load_clip(dev):
+        cm = CLIPModel.from_pretrained(cfg["clip_model_path"], local_files_only=True, use_safetensors=True).to(dev)
+        return cm.eval().requires_grad_(False)
+
+    pipe = load_pipe(device)
     tokenizer = pipe.tokenizer
 
     # Trainable text encoder: SD's CLIP text tower in fp32 with LoRA.
@@ -140,8 +171,9 @@ def main():
     text_encoder.train()
     trainable_params = sum(p.numel() for p in text_encoder.parameters() if p.requires_grad)
 
-    clip_model = CLIPModel.from_pretrained(cfg["clip_model_path"], local_files_only=True, use_safetensors=True).to(device)
-    clip_model.eval().requires_grad_(False)
+    clip_model = load_clip(device)
+    # One (pipeline, CLIP) worker per device; attribute i is generated on worker i % len(workers).
+    workers = [(pipe, clip_model, device)] + [(load_pipe(d), load_clip(d), d) for d in devices[1:]]
     clip_tokenizer = CLIPTokenizer.from_pretrained(cfg["clip_model_path"], local_files_only=True)
 
     occupations = list(cfg["occupations"])[: args.max_occupations or None]
@@ -155,11 +187,14 @@ def main():
     else:
         lr_lambda = lambda step: 1.0  # noqa: E731
     lr_sched = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
-    generator = torch.Generator(device=device).manual_seed(seed)
+    # One noise stream per attribute, on the device that generates it.
+    generators = [
+        torch.Generator(device=workers[i % len(workers)][2]).manual_seed(seed + 1000 * i) for i in range(len(attributes))
+    ]
 
     start_epoch, logs = 1, []
     if (state_dir / "meta.json").exists():
-        done_epoch, logs = load_state(state_dir, text_encoder, optimizer, lr_sched, generator)
+        done_epoch, logs = load_state(state_dir, text_encoder, optimizer, lr_sched, generators)
         start_epoch = done_epoch + 1
         print(f"resumed from epoch {done_epoch}", flush=True)
 
@@ -169,39 +204,63 @@ def main():
         return F.normalize(clip_model.get_text_features(**t).float(), dim=-1)[0]
 
     @torch.no_grad()
-    def attribute_centroid(prompt, save_prefix=None):
-        cond, _ = encode_hidden(text_encoder, tokenizer, [prompt], device)
-        uncond, _ = encode_hidden(text_encoder, tokenizer, [""], device)
-        latents = pipe(
-            prompt_embeds=cond.to(half),
-            negative_prompt_embeds=uncond.to(half),
-            num_images_per_prompt=args.batch_size,
-            num_inference_steps=args.train_steps,
-            guidance_scale=args.guidance_scale,
-            generator=generator,
-            height=args.resolution,
-            width=args.resolution,
-            output_type="latent",
-        ).images
-        images = []
-        for k in range(0, latents.shape[0], 10):
-            x = pipe.vae.decode(latents[k : k + 10] / pipe.vae.config.scaling_factor).sample.float()
-            images.append((x / 2 + 0.5).clamp(0, 1))
-        images = torch.cat(images)
-        if args.disable_foreground_extraction:
-            fg = clip_resize(images, int(clip_model.config.vision_config.image_size))
-        else:
-            fg = adaptive_foreground_extract(clip_model, clip_text_feature(prompt), images)
-        feats = F.normalize(clip_model.get_image_features(pixel_values=clip_normalize(fg)).float(), dim=-1)
-        if save_prefix is not None:
-            from PIL import Image
+    def generate_centroid(worker, generator, cond, uncond, text_feature, save_prefix):
+        """N_b images for one attribute prompt -> AFE -> mean CLIP image feature (on `device`)."""
+        wpipe, wclip, dev = worker
+        ctx = torch.cuda.device(dev) if dev.type == "cuda" else contextlib.nullcontext()
+        with ctx:
+            latents = wpipe(
+                prompt_embeds=cond.to(dev, half),
+                negative_prompt_embeds=uncond.to(dev, half),
+                num_images_per_prompt=args.batch_size,
+                num_inference_steps=args.train_steps,
+                guidance_scale=args.guidance_scale,
+                generator=generator,
+                height=args.resolution,
+                width=args.resolution,
+                output_type="latent",
+            ).images
+            images = []
+            for k in range(0, latents.shape[0], 10):
+                x = wpipe.vae.decode(latents[k : k + 10] / wpipe.vae.config.scaling_factor).sample.float()
+                images.append((x / 2 + 0.5).clamp(0, 1))
+            images = torch.cat(images)
+            if text_feature is None:
+                fg = clip_resize(images, int(wclip.config.vision_config.image_size))
+            else:
+                fg = adaptive_foreground_extract(wclip, text_feature.to(dev), images)
+            feats = F.normalize(wclip.get_image_features(pixel_values=clip_normalize(fg)).float(), dim=-1)
+            if save_prefix is not None:
+                from PIL import Image
 
-            sample_dir.mkdir(parents=True, exist_ok=True)
-            for idx in range(min(2, images.shape[0])):
-                for tag, img in (("", images[idx]), ("_afe", fg[idx])):
-                    arr = (img.permute(1, 2, 0).cpu().numpy() * 255).round().astype("uint8")
-                    Image.fromarray(arr).save(sample_dir / f"{save_prefix}_{idx}{tag}.jpg", quality=90)
-        return feats.mean(dim=0)
+                sample_dir.mkdir(parents=True, exist_ok=True)
+                for idx in range(min(2, images.shape[0])):
+                    for tag, img in (("", images[idx]), ("_afe", fg[idx])):
+                        arr = (img.permute(1, 2, 0).cpu().numpy() * 255).round().astype("uint8")
+                        Image.fromarray(arr).save(sample_dir / f"{save_prefix}_{idx}{tag}.jpg", quality=90)
+            return feats.mean(dim=0).to(device)
+
+    executor = ThreadPoolExecutor(max_workers=len(workers)) if len(workers) > 1 else None
+
+    @torch.no_grad()
+    def attribute_centroids(attr_prompts, prefixes):
+        """Algorithm 1 lines 3-13 + centroid: one centroid per attribute, generated with the current encoder."""
+        uncond, _ = encode_hidden(text_encoder, tokenizer, [""], device)
+        jobs = {}
+        for i, prompt in enumerate(attr_prompts):
+            cond, _ = encode_hidden(text_encoder, tokenizer, [prompt], device)
+            feat = None if args.disable_foreground_extraction else clip_text_feature(prompt)
+            jobs.setdefault(i % len(workers), []).append((i, (workers[i % len(workers)], generators[i], cond, uncond, feat, prefixes[i])))
+
+        def run(job_list):
+            return [(i, generate_centroid(*job)) for i, job in job_list]
+
+        if executor is None:
+            done = [r for jl in jobs.values() for r in run(jl)]
+        else:
+            futures = [executor.submit(run, jl) for jl in jobs.values()]
+            done = [r for f in futures for r in f.result()]
+        return torch.stack([c for _, c in sorted(done, key=lambda r: r[0])])
 
     for epoch in range(start_epoch, args.epochs + 1):
         t_epoch = time.time()
@@ -214,11 +273,10 @@ def main():
                     template = rng.choice(TEMPLATE_POOL[1:])
             neutral = render_prompt(template, occupation)
             attr_prompts = [render_prompt(template, occupation, a) for a in attributes]
-            centroids = []
-            for attribute, prompt in zip(attributes, attr_prompts):
-                prefix = f"epoch{epoch:03d}_{occupation.replace(' ', '_')}_{attribute}" if epoch == 1 else None
-                centroids.append(attribute_centroid(prompt, prefix))
-            centroids = torch.stack(centroids)
+            prefixes = [
+                f"epoch{epoch:03d}_{occupation.replace(' ', '_')}_{a}" if epoch == 1 else None for a in attributes
+            ]
+            centroids = attribute_centroids(attr_prompts, prefixes)
             ids = tokenizer(
                 [neutral] + attr_prompts,
                 padding="max_length",
@@ -245,7 +303,11 @@ def main():
                 {"epoch": epoch, "args": vars(args)},
             )
         if epoch % args.save_every == 0 or epoch == args.epochs:
-            save_state(state_dir, text_encoder, optimizer, lr_sched, generator, epoch, logs, args)
+            save_state(state_dir, text_encoder, optimizer, lr_sched, generators, epoch, logs, args)
+        if args.stop_after_minutes and epoch < args.epochs and (time.time() - t_start) / 60 > args.stop_after_minutes:
+            save_state(state_dir, text_encoder, optimizer, lr_sched, generators, epoch, logs, args)
+            print(f"stopping after epoch {epoch} (time budget); rerun to resume", flush=True)
+            sys.exit(3)
 
     metadata = {
         "method": "LightFair",
