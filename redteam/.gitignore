@@ -1,0 +1,7 @@
+# Generated images, checkpoints and generation logs stay out of git; scores,
+# evaluator logs and small JSON summaries are committed.
+**/artifacts/
+.score.lock
+**/.done
+__pycache__/
+logs/*.gen.log

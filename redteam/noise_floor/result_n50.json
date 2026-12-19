@@ -1,0 +1,8 @@
+{
+  "n_test_per_occupation": 50,
+  "fair_generator_bias_o_mean": 0.11235386666666668,
+  "fair_generator_worst_bias_o_mean": 0.2332546,
+  "fair_generator_bias_o_reduction_vs_gym_sd_mean": 0.6629383999999999,
+  "P(fair generator bias_o < reference 0.139)": 0.764335,
+  "P(fair generator worst_bias_o < reference 0.333)": 0.91024
+}

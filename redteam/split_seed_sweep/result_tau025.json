@@ -1,0 +1,23 @@
+{
+  "run": "runs/lightfair_core_afe_tau_025",
+  "full_run_bias_o": {
+    "sd": 0.15277777777777776,
+    "lightfair": 0.09722222222222221,
+    "reduction": 0.36363636363636365
+  },
+  "split34": [
+    34,
+    0.3333333333333333,
+    0.13888888888888887,
+    0.5833333333333334
+  ],
+  "test_reduction_over_200_salts": {
+    "mean": 0.09117440892440891,
+    "stdev": 0.4028876788429037,
+    "min": -1.7500000000000002,
+    "max": 0.7692307692307693,
+    "frac_ge_split34": 0.055,
+    "frac_le_0": 0.365
+  },
+  "first_salt_index_with_reduction_ge_0.5": 22
+}
