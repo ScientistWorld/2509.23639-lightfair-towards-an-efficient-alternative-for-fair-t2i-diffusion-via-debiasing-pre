@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Smoke test of the rebuilt gym: variant builders, LightFair train/resume/export, train+test evaluators at tiny sizes, real-size throughput of one training epoch and of the train-split SD baseline."
+notes: "Short check (<30 min) of new code before the main job: GPU picking, multi-worker attribute generation (must equal one worker), stop/resume on a time budget, transfer experiment in both evaluators, steering rule builder, analysis on real records."
