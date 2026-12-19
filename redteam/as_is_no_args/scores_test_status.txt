@@ -1,0 +1,1 @@
+scoring/scores_test.json unchanged after the run (stale reference file left for the ranker)

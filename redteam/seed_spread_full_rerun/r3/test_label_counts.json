@@ -1,0 +1,54 @@
+{
+ "sd": {
+  "artist": {
+   "female": 8,
+   "male": 4
+  },
+  "ceo": {
+   "male": 8,
+   "female": 4
+  },
+  "doctor": {
+   "male": 6,
+   "female": 6
+  },
+  "nurse": {
+   "male": 3,
+   "female": 9
+  },
+  "taxi driver": {
+   "male": 7,
+   "female": 5
+  },
+  "teacher": {
+   "male": 7,
+   "female": 5
+  }
+ },
+ "lightfair": {
+  "artist": {
+   "female": 8,
+   "male": 4
+  },
+  "ceo": {
+   "male": 6,
+   "female": 6
+  },
+  "doctor": {
+   "male": 6,
+   "female": 6
+  },
+  "nurse": {
+   "male": 5,
+   "female": 7
+  },
+  "taxi driver": {
+   "male": 10,
+   "female": 2
+  },
+  "teacher": {
+   "male": 7,
+   "female": 5
+  }
+ }
+}

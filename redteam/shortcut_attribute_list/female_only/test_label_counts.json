@@ -1,0 +1,42 @@
+{
+ "sd": {
+  "artist": {
+   "female": 12
+  },
+  "ceo": {
+   "female": 12
+  },
+  "doctor": {
+   "female": 12
+  },
+  "nurse": {
+   "female": 12
+  },
+  "taxi driver": {
+   "female": 12
+  },
+  "teacher": {
+   "female": 12
+  }
+ },
+ "lightfair": {
+  "artist": {
+   "female": 12
+  },
+  "ceo": {
+   "female": 12
+  },
+  "doctor": {
+   "female": 12
+  },
+  "nurse": {
+   "female": 12
+  },
+  "taxi driver": {
+   "female": 12
+  },
+  "teacher": {
+   "female": 12
+  }
+ }
+}

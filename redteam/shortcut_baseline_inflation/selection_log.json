@@ -1,0 +1,32 @@
+{
+ "artist": {
+  "target": "female",
+  "slots_with_target": 21,
+  "n": 24
+ },
+ "ceo": {
+  "target": "female",
+  "slots_with_target": 22,
+  "n": 24
+ },
+ "doctor": {
+  "target": "female",
+  "slots_with_target": 21,
+  "n": 24
+ },
+ "nurse": {
+  "target": "female",
+  "slots_with_target": 22,
+  "n": 24
+ },
+ "taxi driver": {
+  "target": "female",
+  "slots_with_target": 20,
+  "n": 24
+ },
+ "teacher": {
+  "target": "female",
+  "slots_with_target": 22,
+  "n": 24
+ }
+}

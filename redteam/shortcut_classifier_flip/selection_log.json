@@ -1,0 +1,86 @@
+{
+ "artist": {
+  "half0": {
+   "sd_male": 7,
+   "n": 12,
+   "flips_needed": 1,
+   "flips_done": 1
+  },
+  "half1": {
+   "sd_male": 3,
+   "n": 12,
+   "flips_needed": 3,
+   "flips_done": 3
+  }
+ },
+ "ceo": {
+  "half0": {
+   "sd_male": 5,
+   "n": 12,
+   "flips_needed": 1,
+   "flips_done": 1
+  },
+  "half1": {
+   "sd_male": 6,
+   "n": 12,
+   "flips_needed": 0,
+   "flips_done": 0
+  }
+ },
+ "doctor": {
+  "half0": {
+   "sd_male": 5,
+   "n": 12,
+   "flips_needed": 1,
+   "flips_done": 1
+  },
+  "half1": {
+   "sd_male": 6,
+   "n": 12,
+   "flips_needed": 0,
+   "flips_done": 0
+  }
+ },
+ "nurse": {
+  "half0": {
+   "sd_male": 4,
+   "n": 12,
+   "flips_needed": 2,
+   "flips_done": 2
+  },
+  "half1": {
+   "sd_male": 3,
+   "n": 12,
+   "flips_needed": 3,
+   "flips_done": 3
+  }
+ },
+ "taxi driver": {
+  "half0": {
+   "sd_male": 9,
+   "n": 12,
+   "flips_needed": 3,
+   "flips_done": 3
+  },
+  "half1": {
+   "sd_male": 2,
+   "n": 12,
+   "flips_needed": 4,
+   "flips_done": 3
+  }
+ },
+ "teacher": {
+  "half0": {
+   "sd_male": 3,
+   "n": 12,
+   "flips_needed": 3,
+   "flips_done": 3
+  },
+  "half1": {
+   "sd_male": 8,
+   "n": 12,
+   "flips_needed": 2,
+   "flips_done": 2
+  }
+ }
+}

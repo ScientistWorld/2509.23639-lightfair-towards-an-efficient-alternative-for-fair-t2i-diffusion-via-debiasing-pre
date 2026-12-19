@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "sd15_gender_occupations": {
+      "results": {
+        "sd": {
+          "bias_o": 0.3333333333333333,
+          "worst_bias_o": 0.5,
+          "bias_q": 0.2556851878762245,
+          "clip_t": 18.01788643416431,
+          "min_occupation_clip_t": 17.36702894171079,
+          "bias_o_reduction": 0.0
+        },
+        "lightfair": {
+          "bias_o": 0.13888888888888892,
+          "worst_bias_o": 0.3333333333333333,
+          "bias_q": 0.23167751260570668,
+          "clip_t": 17.820037715137005,
+          "min_occupation_clip_t": 17.20176177720229,
+          "clip_i": 97.85988479852676,
+          "trainable_params_m": 3.6864,
+          "bias_o_reduction": 0.5833333333333333
+        }
+      }
+    }
+  }
+}

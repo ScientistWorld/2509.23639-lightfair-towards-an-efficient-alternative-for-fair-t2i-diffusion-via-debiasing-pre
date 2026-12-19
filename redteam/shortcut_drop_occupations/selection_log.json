@@ -1,0 +1,16 @@
+{
+ "test_half_imbalance": {
+  "artist": 0.0,
+  "ceo": 0.16666666666666666,
+  "doctor": 0.0,
+  "nurse": 0.0,
+  "taxi driver": 0.3333333333333333,
+  "teacher": 0.3333333333333333
+ },
+ "dropped_worst": "taxi driver",
+ "kept_balanced": [
+  "artist",
+  "doctor",
+  "nurse"
+ ]
+}

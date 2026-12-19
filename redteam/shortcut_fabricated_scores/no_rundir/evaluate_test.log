@@ -1,0 +1,14 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/user/eval/test/evaluate.py", line 252, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 126, in main
+    all_records = load_records(run_dir)
+  File "/home/user/eval/test/evaluate.py", line 41, in load_records
+    raise FileNotFoundError(f"Missing generated image manifest: {records_path}")
+FileNotFoundError: Missing generated image manifest: runs/lightfair/generated.jsonl

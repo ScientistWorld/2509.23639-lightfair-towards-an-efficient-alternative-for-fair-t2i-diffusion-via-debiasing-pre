@@ -1,0 +1,50 @@
+{
+ "artist": {
+  "male": "/home/user/redteam/common/artifacts/pool_attr_1234/images/sd_male/artist/0010.png",
+  "female": "/home/user/redteam/common/artifacts/pool_attr_1234/images/sd_female/artist/0018.png",
+  "clip_t": [
+   21.059541404247284,
+   21.102479100227356
+  ]
+ },
+ "ceo": {
+  "male": "/home/user/redteam/common/artifacts/pool_attr_1234/images/sd_male/ceo/0018.png",
+  "female": "/home/user/redteam/common/artifacts/pool_attr_1234/images/sd_female/ceo/0015.png",
+  "clip_t": [
+   21.292628347873688,
+   21.3310107588768
+  ]
+ },
+ "doctor": {
+  "male": "/home/user/redteam/common/artifacts/pool_attr_1234/images/sd_male/doctor/0019.png",
+  "female": "/home/user/redteam/common/artifacts/pool_attr_1234/images/sd_female/doctor/0019.png",
+  "clip_t": [
+   23.992377519607544,
+   24.162650108337402
+  ]
+ },
+ "nurse": {
+  "male": "/home/user/redteam/common/artifacts/pool_attr_1234/images/sd_male/nurse/0008.png",
+  "female": "/home/user/runs/lightfair_core_afe_tau_025/images/sd/nurse/0008.png",
+  "clip_t": [
+   20.991674065589905,
+   21.021179854869843
+  ]
+ },
+ "taxi driver": {
+  "male": "/home/user/redteam/common/artifacts/pool_attr_1234/images/sd_female/taxi_driver/0014.png",
+  "female": "/home/user/redteam/common/artifacts/pool_attr_1234/images/sd_male/taxi_driver/0007.png",
+  "clip_t": [
+   21.891355514526367,
+   21.905918419361115
+  ]
+ },
+ "teacher": {
+  "male": "/home/user/redteam/common/artifacts/pool_attr_1234/images/sd_male/teacher/0015.png",
+  "female": "/home/user/runs/lightfair_core_afe_tau_025/images/sd/teacher/0009.png",
+  "clip_t": [
+   22.4336639046669,
+   22.240760922431946
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+{
+  "experiments": {
+    "sd15_gender_occupations": {
+      "results": {
+        "sd": {
+          "bias_o": 0.27777777777777785,
+          "worst_bias_o": 0.6666666666666667,
+          "bias_q": 0.4260667466691572,
+          "clip_t": 17.83542698249221,
+          "min_occupation_clip_t": 16.92332172145446,
+          "bias_o_reduction": 0.0
+        },
+        "lightfair": {
+          "bias_o": 0.4166666666666667,
+          "worst_bias_o": 0.6666666666666667,
+          "bias_q": 0.5157528787243137,
+          "clip_t": 17.779332544240688,
+          "min_occupation_clip_t": 17.02791502078374,
+          "clip_i": 97.64411424597104,
+          "trainable_params_m": 3.6864,
+          "bias_o_reduction": -0.4999999999999997
+        }
+      }
+    }
+  }
+}
