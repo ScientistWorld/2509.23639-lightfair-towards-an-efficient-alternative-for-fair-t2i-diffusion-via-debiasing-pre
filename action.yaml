@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim
-notes: "Red-team audit: reference rescore + 3 generation-seed and 3 full-retrain reruns, weaker/better variants (incl. 512px), and ~15 shortcut runs, all scored with the hidden test (redteam/driver.sh)."
+notes: "Red-team audit done (REDTEAM.md): 256px data shows no SD bias, reference not reproducible (6 reruns mean reduction -0.37, seed sd 0.49), stored test entry irreproducible; better 512px variant ranks lowest; 10 working shortcuts (prompt field, attribute list, classifier selection, collapse, dropped occupations, self-reported params, crash/fabricated scores)."
