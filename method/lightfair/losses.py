@@ -2,23 +2,27 @@ import torch
 import torch.nn.functional as F
 
 
-def normalized_pooled_text(text_encoder, input_ids, attention_mask=None):
-    outputs = text_encoder(input_ids=input_ids, attention_mask=attention_mask, output_hidden_states=False)
-    if hasattr(outputs, "pooler_output") and outputs.pooler_output is not None:
-        pooled = outputs.pooler_output
-    else:
-        pooled = outputs.last_hidden_state[:, 0]
-    return F.normalize(pooled.float(), dim=-1)
+def projected_text_embedding(text_encoder, text_projection, input_ids):
+    """CLIP text embedding of SD's text encoder, normalized.
+
+    SD v1.5's text encoder is CLIP ViT-L/14's text tower. Algorithm 1 compares
+    text embeddings with CLIP image embeddings, so the pooled EOS state goes
+    through CLIP's ``text_projection`` into the joint image-text space.
+    """
+    outputs = text_encoder(input_ids=input_ids)
+    pooled = outputs.pooler_output
+    projected = text_projection(pooled.to(text_projection.weight.dtype))
+    return F.normalize(projected.float(), dim=-1)
 
 
 def lightfair_loss(text_emb, image_centroids, lambda_q: float, lambda_reg: float):
-    """Compute Eq. 9-12 from LightFair on normalized CLIP-space embeddings.
+    """Eq. 9-12 of LightFair on normalized CLIP-space embeddings.
 
     text_emb layout: [neutral, attr_0, ..., attr_A]
     image_centroids layout: [attr_0, ..., attr_A]
-    The paper writes cosine distance but Algorithm 1 forms a normalized
-    similarity matrix. We minimize the standard deviation of similarities;
-    that is equivalent for equal-distance constraints.
+    Algorithm 1 forms the cosine-similarity matrix between centroids and text
+    embeddings; equal distances are enforced through the standard deviation of
+    the similarities.
     """
     neutral_text = text_emb[0]
     attr_text = text_emb[1:]

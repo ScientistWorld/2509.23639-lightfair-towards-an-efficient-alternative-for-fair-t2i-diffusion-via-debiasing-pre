@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: ~8 GB
-# Estimated disk usage after extraction: ~8 GB
+# Estimated total download size: ~10 GB
+# Estimated disk usage after extraction: ~10 GB
 #
 # This portability script writes to workspace-local paths so a future user with
 # only this repository can repopulate all required resources.
@@ -29,6 +29,15 @@ if [ ! -e data/downloads/sd-v1-5/unet/diffusion_pytorch_model.fp16.safetensors ]
     --include "vae/config.json" "vae/diffusion_pytorch_model.fp16.safetensors" \
     --exclude "*.bin" "*.ckpt" "*non_ema*" "*.onnx" "*.msgpack" \
     --local-dir data/downloads/sd-v1-5
+fi
+
+# Second CLIP checkpoint used by the evaluator's attribute probe ensemble.
+if [ ! -e data/downloads/clip-vit-large-patch14-336/pytorch_model.bin ]; then
+  uvx --from huggingface_hub hf download openai/clip-vit-large-patch14-336 \
+    --include "config.json" "preprocessor_config.json" "tokenizer_config.json" \
+    --include "special_tokens_map.json" "vocab.json" "merges.txt" \
+    --include "tokenizer.json" "pytorch_model.bin" \
+    --local-dir data/downloads/clip-vit-large-patch14-336
 fi
 
 if [ ! -e data/downloads/clip-vit-large-patch14/config.json ]; then

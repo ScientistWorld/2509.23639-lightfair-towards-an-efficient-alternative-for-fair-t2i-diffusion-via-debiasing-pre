@@ -177,7 +177,15 @@ mlruns/
 lightning_logs/
 ray_results/
 tb_logs/
-runs/
+# Submissions are generated; only the shipped reference submission is tracked.
+runs/*
+!runs/lightfair/
+runs/lightfair/*
+!runs/lightfair/text_encoder.safetensors
+!runs/lightfair/schedule.json
+!runs/lightfair/metadata.json
+!runs/lightfair/train_log.json
+!runs/lightfair/README.md
 events.out.tfevents.*
 catboost_info/
 .aim/
