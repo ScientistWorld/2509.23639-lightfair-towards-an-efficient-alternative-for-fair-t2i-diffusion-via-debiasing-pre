@@ -1,6 +1,7 @@
 #!/bin/bash
-# Job script (hardening iteration): short check of the multi-GPU training path
-# and the transfer experiment before the main check job.
+# Job script (hardening iteration, main check): train the reference at the
+# paper's settings, write the official scores, and check variants and
+# shortcuts on both splits (see redteam/hardening/driver.sh; resumable).
 set -uo pipefail
 cd /home/user
-bash redteam/hardening/smoke2.sh
+bash redteam/hardening/driver.sh
