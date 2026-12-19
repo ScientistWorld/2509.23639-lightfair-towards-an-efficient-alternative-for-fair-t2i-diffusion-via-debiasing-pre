@@ -1,26 +1,23 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Train the paper's method (LightFair) and score it on the visible split.
 #
-# This script trains/runs the paper's method using code in method/.
+# Writes the submission runs/lightfair/{text_encoder.safetensors, schedule.json}
+# (LoRA on SD v1.5's CLIP text encoder + the two-stage sampling switch) and
+# then scores every submission in runs/ with the visible evaluator.
+# Paper settings: LoRA rank 50, batch 50, 160 epochs, AdamW (wd 0.01),
+# lambda1 = 1, lambda2 = 0.1, CFG 7.5, tau = 3/4 T. Training resumes from
+# runs/lightfair/state/ if present.
 #
-# Usage:
-#   bash scripts/method.sh
-
+# Usage:  bash scripts/method.sh
 set -e
-
 cd /home/user
 
 CONFIG="${CONFIG:-data/configs/lightfair_gender_small.json}"
 RUN_DIR="${RUN_DIR:-runs/lightfair}"
 EPOCHS="${EPOCHS:-160}"
 BATCH_SIZE="${BATCH_SIZE:-50}"
-IMAGES_PER_PROMPT="${IMAGES_PER_PROMPT:-100}"
-STEPS="${STEPS:-30}"
-HEIGHT="${HEIGHT:-512}"
-WIDTH="${WIDTH:-512}"
-LR="${LR:-2e-5}"
-LAMBDA_Q="${LAMBDA_Q:-1.0}"
-LAMBDA_REG="${LAMBDA_REG:-0.1}"
+LR="${LR:-3e-5}"
+TRAIN_STEPS="${TRAIN_STEPS:-10}"
 TAU_FRACTION="${TAU_FRACTION:-0.75}"
 
 python -m method.lightfair.train \
@@ -29,21 +26,8 @@ python -m method.lightfair.train \
   --epochs "$EPOCHS" \
   --batch-size "$BATCH_SIZE" \
   --lr "$LR" \
-  --lambda-q "$LAMBDA_Q" \
-  --lambda-reg "$LAMBDA_REG" \
-  --num-inference-steps "$STEPS" \
-  --height "$HEIGHT" \
-  --width "$WIDTH"
-
-python -m method.lightfair.generate \
-  --config "$CONFIG" \
-  --output-dir "$RUN_DIR" \
-  --checkpoint-dir "$RUN_DIR/checkpoint" \
-  --methods sd lightfair \
-  --images-per-prompt "$IMAGES_PER_PROMPT" \
-  --num-inference-steps "$STEPS" \
+  --train-steps "$TRAIN_STEPS" \
   --tau-fraction "$TAU_FRACTION" \
-  --height "$HEIGHT" \
-  --width "$WIDTH"
+  --snapshot-epochs 40 80 120
 
-bash scripts/evaluate.sh "$RUN_DIR"
+bash scripts/evaluate_train.sh

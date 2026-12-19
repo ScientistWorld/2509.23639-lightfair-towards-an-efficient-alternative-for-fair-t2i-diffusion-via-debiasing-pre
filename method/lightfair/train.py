@@ -36,7 +36,7 @@ def parse_args():
     p.add_argument("--output-dir", default="runs/lightfair")
     p.add_argument("--epochs", type=int, default=160)
     p.add_argument("--batch-size", type=int, default=50, help="images per attribute per step (N_b)")
-    p.add_argument("--lr", type=float, default=2e-5)
+    p.add_argument("--lr", type=float, default=3e-5, help="initial lr (paper: 9e-6 to 7e-5), cosine-decayed")
     p.add_argument("--lr-schedule", choices=["cosine", "constant"], default="cosine")
     p.add_argument("--weight-decay", type=float, default=0.01)
     p.add_argument("--lambda-q", type=float, default=1.0)
@@ -128,6 +128,7 @@ def main():
         sd_path, subfolder="text_encoder", variant="fp16", torch_dtype=torch.float32, local_files_only=True
     ).to(device)
     text_encoder.requires_grad_(False)
+    torch.manual_seed(seed)  # LoRA initialisation
     lora_config = LoraConfig(
         r=args.lora_rank,
         lora_alpha=args.lora_rank,

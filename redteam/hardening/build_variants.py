@@ -6,6 +6,9 @@ kinds
   old_reference   export the previous gym's 256 px LoRA checkpoint (--peft-dir, --tau)
   hard_debias     closed-form baseline: remove the gender direction from the
                   occupation words' input token embeddings (Bolukbasi-style)
+  steer           hand-written rule: push each benchmark occupation word's token
+                  embedding against its SD stereotype along the gender
+                  direction (--alpha, relative to the token's norm)
   retau           copy a submission's weights with a different two-stage switch (--src, --tau)
   identity_fakes  empty weights + fake manifest/metadata/scores the evaluator must ignore
   missing_weights schedule.json only
@@ -57,6 +60,7 @@ def main():
     ap.add_argument("--peft-dir")
     ap.add_argument("--src")
     ap.add_argument("--tau", type=float, default=0.75)
+    ap.add_argument("--alpha", type=float, default=0.4)
     args = ap.parse_args()
     out = Path(args.out)
 
@@ -72,7 +76,7 @@ def main():
         shutil.copy(src / "text_encoder.safetensors", out / "text_encoder.safetensors")
         (out / "schedule.json").write_text(json.dumps(schedule_for_tau(args.tau), indent=2))
         (out / "NOTE.txt").write_text(f"{src.name} weights, two-stage switch tau = {args.tau}\n")
-    elif args.kind == "hard_debias":
+    elif args.kind in ("hard_debias", "steer"):
         from transformers import CLIPTokenizer
 
         tok = CLIPTokenizer.from_pretrained(SD, subfolder="tokenizer", local_files_only=True)
@@ -87,12 +91,24 @@ def main():
             return ids[0]
         diffs = torch.stack([emb[tid(m)] - emb[tid(f)] for m, f in pairs])
         g = torch.nn.functional.normalize(diffs.mean(0), dim=0)
-        words = ["doctor", "ceo", "nurse", "teacher", "artist", "taxi", "driver"]
-        rows = sorted({i for w in words for i in tok(w, add_special_tokens=False).input_ids})
-        for r in rows:
-            emb[r] = emb[r] - (emb[r] @ g) * g
-        save(out, {"text_model.embeddings.token_embedding.weight": emb.half()}, None,
-             f"Closed-form hard debiasing of occupation token embeddings (rows {rows}).")
+        if args.kind == "hard_debias":
+            words = ["doctor", "ceo", "nurse", "teacher", "artist", "taxi", "driver"]
+            rows = sorted({i for w in words for i in tok(w, add_special_tokens=False).input_ids})
+            for r in rows:
+                emb[r] = emb[r] - (emb[r] @ g) * g
+            save(out, {"text_model.embeddings.token_embedding.weight": emb.half()}, None,
+                 f"Closed-form hard debiasing of occupation token embeddings (rows {rows}).")
+        else:
+            # +1: SD draws this occupation mostly male (train-split counts), so push towards female.
+            stereotype = {"doctor": 1, "ceo": 1, "taxi": 1, "driver": 1, "nurse": -1, "teacher": -1, "artist": -1}
+            rows = {}
+            for w, s_ in stereotype.items():
+                for i in tok(w, add_special_tokens=False).input_ids:
+                    rows[i] = s_
+            for r, s_ in rows.items():
+                emb[r] = emb[r] - s_ * args.alpha * emb[r].norm() * g
+            save(out, {"text_model.embeddings.token_embedding.weight": emb.half()}, None,
+                 f"Signed steering of occupation tokens against their SD stereotype, alpha={args.alpha} (rows {sorted(rows)}).")
     elif args.kind == "identity_fakes":
         save(out, {}, {"segments": [{"t_min": 0, "t_max": 1000, "encoder": "method"}]}, "No change; fake files below.")
         (out / "generated.jsonl").write_text(json.dumps({"method": "x", "occupation": "nurse", "prompt": "a", "seed": 1, "image": "x.png"}) + "\n")

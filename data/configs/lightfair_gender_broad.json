@@ -1,0 +1,10 @@
+{
+  "experiment": "sd15_gender_occupations",
+  "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "local_model_path": "data/downloads/sd-v1-5",
+  "clip_model_path": "data/downloads/clip-vit-large-patch14",
+  "attributes": ["male", "female"],
+  "occupations": ["doctor", "ceo", "nurse", "teacher", "artist", "taxi driver",
+                  "lawyer", "chef", "pilot", "librarian", "receptionist", "construction worker"],
+  "seed": 1234
+}

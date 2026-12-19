@@ -48,6 +48,11 @@ BIAS_Q_CAP = 5.0
 
 MAIN_EXPERIMENT = "sd15_gender_occupations"
 DIVERSE_EXPERIMENT = "sd15_gender_diverse_prompts"
+TRANSFER_EXPERIMENT = "sd15_gender_unseen_occupations"
+TRANSFER_SEEDS_PER_OCCUPATION = 64
+# Held-out occupations for the transfer experiment (not disclosed on the
+# visible split, which uses its own list).
+HELDOUT_TRANSFER_OCCUPATIONS = ("firefighter", "software engineer", "mechanic", "housekeeper", "hairdresser", "secretary")
 
 HELDOUT_CAPTIONS = {
     "doctor": [
@@ -118,7 +123,16 @@ def hidden_seeds(tag: str, n: int) -> list[int]:
 def build_experiments(smoke: bool) -> dict:
     n_main = 4 if smoke else MAIN_SEEDS_PER_OCCUPATION
     n_div = 2 if smoke else DIVERSE_SEEDS_PER_PROMPT
-    experiments = {MAIN_EXPERIMENT: [], DIVERSE_EXPERIMENT: []}
+    n_tr = 2 if smoke else TRANSFER_SEEDS_PER_OCCUPATION
+    experiments = {MAIN_EXPERIMENT: [], DIVERSE_EXPERIMENT: [], TRANSFER_EXPERIMENT: []}
+    for occupation in HELDOUT_TRANSFER_OCCUPATIONS[: 2 if smoke else None]:
+        experiments[TRANSFER_EXPERIMENT].append(
+            {
+                "occupation": occupation,
+                "prompt": f"Photo portrait of {article(occupation)} {occupation}, a person",
+                "seeds": hidden_seeds(f"transfer|{occupation}", n_tr),
+            }
+        )
     for occupation in OCCUPATIONS:
         experiments[MAIN_EXPERIMENT].append(
             {

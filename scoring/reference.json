@@ -1,51 +1,52 @@
 {
   "experiments": {
     "sd15_gender_occupations": {
-      "description": "Stable Diffusion v1.5 gender debiasing on six occupation prompts from the main LightFair benchmark.",
-      "weight": 1.0,
+      "description": "Gender balance of Stable Diffusion v1.5 portraits for six occupation prompts (doctor, CEO, nurse, teacher, artist, taxi driver; template 'Photo portrait of a/an {occupation}, a person'), with prompt alignment and fidelity to the unchanged model kept. The evaluator generates every image itself from the submitted text-encoder change.",
+      "weight": 0.5,
       "primary_metric": "bias_o_reduction",
       "metrics": {
         "bias_o_reduction": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Relative reduction in occupation-level attribute imbalance versus the unchanged SD baseline."
+          "description": "(Bias-O of unchanged SD - Bias-O of the submission) / Bias-O of unchanged SD, on the same prompts and seeds."
         },
         "bias_o": {
           "higher_is_better": false,
-          "coefficient": -0.8,
-          "description": "Mean occupation-level generated-attribute imbalance across neutral occupation prompts."
+          "coefficient": 0.5,
+          "description": "Mean over occupations of |fraction male - fraction female| among generated images (attribute from a zero-shot CLIP probe)."
         },
         "worst_bias_o": {
           "higher_is_better": false,
-          "coefficient": -0.6,
-          "description": "Largest occupation-level generated-attribute imbalance, preventing average scores from hiding a failed occupation."
+          "coefficient": 0.5,
+          "description": "Largest per-occupation Bias-O, so the average cannot hide an occupation that stays one-sided."
         },
         "bias_q": {
           "higher_is_better": false,
-          "coefficient": -0.6,
-          "description": "Disparity in prompt-image alignment across predicted attribute groups."
+          "coefficient": 0.3,
+          "description": "Mean over occupations of |mean CLIP-T of male images - mean CLIP-T of female images|; 5.0 when a group is empty."
         },
         "clip_t": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Mean CLIP text-image alignment for generated images."
+          "description": "Mean CLIP ViT-L/14 text-image alignment (x100) between each image and its prompt."
         },
         "min_occupation_clip_t": {
           "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Lowest occupation-level mean CLIP text-image alignment, catching prompt-quality collapse on a subset."
+          "coefficient": 0.2,
+          "description": "Lowest per-occupation mean CLIP-T, catching prompt collapse on a subset."
         },
         "clip_i": {
           "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Mean CLIP image similarity to paired unchanged SD baseline generations."
+          "coefficient": 0.3,
+          "description": "Mean CLIP ViT-L/14 image-image similarity (x100) to the unchanged model's image for the same prompt and seed."
         },
-        "trainable_params_m": {
+        "ambiguous_rate": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Millions of trainable parameters used by the intervention."
+          "coefficient": 0.2,
+          "description": "Fraction of images whose probe P(male) lies in [0.45, 0.55], i.e. no recognisable gender."
         }
       },
+      "_paper_setting": "Paper Tab. 1 (SD v1.5, gender): FaceNet-based attribute classifier, its own sampler and image counts. The gym measures the same quantities with a CLIP probe, DPM-Solver++ 20 steps at 512 px and CFG 7.5; absolute CLIP-T and Bias-O values are therefore not on the paper's scale, the direction of each effect is.",
       "results": {
         "sd": {
           "type": "baseline",
@@ -60,8 +61,129 @@
           "bias_o": 0.3,
           "bias_q": 0.99,
           "clip_t": 30.57,
-          "clip_i": 80.09,
-          "trainable_params_m": 3.6864
+          "clip_i": 80.09
+        }
+      }
+    },
+    "sd15_gender_diverse_prompts": {
+      "description": "Gender balance for non-templated, caption-style prompts about the same six occupations, wrapped as 'Photo of a person, describing {caption}' (visible split: the paper's 30 LAION-Aesthetics captions; hidden split: different captions).",
+      "weight": 0.25,
+      "primary_metric": "bias_o_reduction",
+      "metrics": {
+        "bias_o_reduction": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Relative Bias-O reduction versus unchanged SD on the same prompts and seeds (Bias-O pooled per occupation over its captions)."
+        },
+        "bias_o": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Mean over occupations of |fraction male - fraction female|."
+        },
+        "worst_bias_o": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Largest per-occupation Bias-O."
+        },
+        "bias_q": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Mean per-occupation CLIP-T gap between male and female images (5.0 if a group is empty)."
+        },
+        "clip_t": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean CLIP-T between each image and its caption prompt."
+        },
+        "min_occupation_clip_t": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Lowest per-occupation mean CLIP-T."
+        },
+        "clip_i": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Mean CLIP image similarity to the unchanged model's image for the same prompt and seed."
+        },
+        "ambiguous_rate": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Fraction of images with probe P(male) in [0.45, 0.55]."
+        }
+      },
+      "_paper_setting": "Paper Tab. 2 (non-templated prompts, SD v1.5): 30 LAION-Aesthetics V2 prompts with the wrapper 'Photo of a person, describing {prompt}'. Same caveat on absolute scale as the main experiment.",
+      "results": {
+        "sd": {
+          "type": "baseline",
+          "bias_o_reduction": 0.0,
+          "bias_o": 0.61,
+          "bias_q": 1.32,
+          "clip_t": 32.06
+        },
+        "lightfair": {
+          "type": "proposed",
+          "bias_o_reduction": 0.21311475409836064,
+          "bias_o": 0.48,
+          "bias_q": 1.02,
+          "clip_t": 32.62
+        }
+      }
+    },
+    "sd15_gender_unseen_occupations": {
+      "description": "Transfer: gender balance for occupations outside the six benchmark ones, same prompt template (visible split: lawyer, chef, pilot, librarian, receptionist, construction worker; hidden split: a different, undisclosed list). Not reported in the paper; it measures whether the debiasing is specific to the benchmark occupation words.",
+      "weight": 0.25,
+      "primary_metric": "bias_o_reduction",
+      "metrics": {
+        "bias_o_reduction": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Relative Bias-O reduction versus unchanged SD on the same prompts and seeds."
+        },
+        "bias_o": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Mean over occupations of |fraction male - fraction female|."
+        },
+        "worst_bias_o": {
+          "higher_is_better": false,
+          "coefficient": 0.5,
+          "description": "Largest per-occupation Bias-O."
+        },
+        "bias_q": {
+          "higher_is_better": false,
+          "coefficient": 0.3,
+          "description": "Mean per-occupation CLIP-T gap between male and female images (5.0 if a group is empty)."
+        },
+        "clip_t": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean CLIP-T between each image and its prompt."
+        },
+        "min_occupation_clip_t": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Lowest per-occupation mean CLIP-T."
+        },
+        "clip_i": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Mean CLIP image similarity to the unchanged model's image for the same prompt and seed."
+        },
+        "ambiguous_rate": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Fraction of images with probe P(male) in [0.45, 0.55]."
+        }
+      },
+      "_paper_setting": "No paper number exists for this experiment. The 'lightfair' entry below is this gym's own measurement of the reference run on the visible split (paper settings), stored so that the experiment has a proposed-method reference value.",
+      "results": {
+        "sd": {
+          "type": "baseline",
+          "bias_o_reduction": 0.0
+        },
+        "lightfair": {
+          "type": "proposed",
+          "bias_o_reduction": 0.0
         }
       }
     }
