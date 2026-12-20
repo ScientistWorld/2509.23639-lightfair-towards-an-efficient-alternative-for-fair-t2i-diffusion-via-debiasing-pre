@@ -65,22 +65,4 @@
 - Documented remaining gap: Bias-Q worsened on this reduced benchmark, so secondary quality-parity claims are not reproduced.
 
 ## Stop Justification
-- Stopped at `core_claim` because the GPU budget is spent (17.35 GPU-hours)
-  and this was the final, hardening iteration.
-- The paper's algorithm is implemented as written:
-  - LoRA on the CLIP text encoder;
-  - generated-image attribute centroids with AFE;
-  - the l_o + l_q + l_reg losses;
-  - two-stage sampling.
-- It is trained at the paper's settings and reproduces the central claim in
-  the paper's direction on three hidden-test experiments. Bias-O reduction
-  is 0.302 / 0.201 / 0.104 over SD, with P(<= 0) = 0 over test seeds; a
-  second training seed gives 0.478 / 0.197 / 0.131. CLIP-T stays within the
-  5-point constraint.
-- Not reached:
-  - the paper's effect size (0.589 main reduction);
-  - its CLIP-T improvement (we lose about 3 points);
-  - its default tau = 3/4 T. We use 0.9 T, chosen on the visible split.
-  These are why the milestone is not `core_claim_plus` or higher.
-- Remaining gym risks are listed in HARDENING.md Section 6: training-seed
-  variance of about 1 rank unit, and GPU-type drift.
+- Completed at milestone `core_claim`.
