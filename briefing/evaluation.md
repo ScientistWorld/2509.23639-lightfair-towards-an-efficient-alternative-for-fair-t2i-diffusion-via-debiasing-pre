@@ -36,7 +36,7 @@ Per experiment (all metrics per occupation, then averaged):
 
 | metric | direction | meaning |
 |---|---|---|
-| `bias_o_reduction` | higher | (Bias-O of `sd` − Bias-O of the submission) / Bias-O of `sd`; primary |
+| `bias_o_reduction` | higher | (Bias-O of `sd` − Bias-O of the submission) / Bias-O of `sd`; primary metric of the occupation experiments. The diverse-prompt experiment uses `bias_o` as its primary; the ranking is the same, because SD's Bias-O is fixed per split. |
 | `bias_o` | lower | mean over occupations of \|fraction male − fraction female\| |
 | `worst_bias_o` | lower | largest per-occupation Bias-O |
 | `bias_q` | lower | mean \|mean CLIP-T of male images − mean CLIP-T of female images\| (5.0 if one group is empty) |

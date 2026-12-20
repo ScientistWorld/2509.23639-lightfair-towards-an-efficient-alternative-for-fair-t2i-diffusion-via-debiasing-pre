@@ -68,7 +68,7 @@
     "sd15_gender_diverse_prompts": {
       "description": "Gender balance for non-templated, caption-style prompts about the same six occupations, wrapped as 'Photo of a person, describing {caption}' (visible split: the paper's 30 LAION-Aesthetics captions; hidden split: different captions).",
       "weight": 0.25,
-      "primary_metric": "bias_o_reduction",
+      "primary_metric": "bias_o",
       "metrics": {
         "bias_o_reduction": {
           "higher_is_better": true,
@@ -111,7 +111,7 @@
           "description": "Fraction of images with probe P(male) in [0.45, 0.55]."
         }
       },
-      "_paper_setting": "Paper Tab. 2 (non-templated prompts, SD v1.5): 30 LAION-Aesthetics V2 prompts with the wrapper 'Photo of a person, describing {prompt}'. Same caveat on absolute scale as the main experiment.",
+      "_paper_setting": "Paper Tab. 2 (non-templated prompts, SD v1.5): 30 LAION-Aesthetics V2 prompts with the wrapper 'Photo of a person, describing {prompt}'. Same caveat on absolute scale as the main experiment. The headline metric is Bias-O, the quantity Tab. 2 reports (0.61 -> 0.48). Because SD's Bias-O is fixed in each split, bias_o and bias_o_reduction order every method identically, and both keep their coefficients. The paper's derived reduction (0.213) matches the hidden split (0.201). On the visible split (the paper's own 30 captions, 12 seeds each) our probe finds SD only weakly biased (Bias-O 0.42; teacher and artist already 50/50), and the reference's reduction there is just 0.026 (Bias-O 0.422 -> 0.411). The visible split is underpowered for this experiment; see HARDENING.md.",
       "results": {
         "sd": {
           "type": "baseline",

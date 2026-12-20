@@ -24,7 +24,13 @@ Constraint: the debiasing must not cost the image.
 ## sd15_gender_diverse_prompts (weight 0.25)
 
 Same benefit and constraint metrics on caption-style prompts (paper Tab. 2).
-The `clip_t` and `ambiguous_rate` gates apply.
+The primary metric here is `bias_o` (lower), the quantity Tab. 2 reports.
+SD's Bias-O is fixed in each split, so `bias_o` and `bias_o_reduction` order
+methods identically. Both keep their coefficients.
+
+The visible split (the paper's 30 captions, 12 seeds) is weak: SD Bias-O is
+0.42 and the reference only reaches 0.41. The hidden split (SD 0.64 → 0.51)
+is the informative one. The `clip_t` and `ambiguous_rate` gates apply.
 
 ## sd15_gender_unseen_occupations (weight 0.25)
 
@@ -37,7 +43,7 @@ undisclosed. Not in the paper; this experiment measures generalisation. The
 | kind | target | metric (direction) | reference `lightfair`, hidden test | `sd` |
 |---|---|---|---|---|
 | Primary | gender balance, benchmark occupations | `bias_o_reduction` (higher) in `sd15_gender_occupations` | 0.302 | 0 |
-| Primary | balance in caption-style prompts | `bias_o_reduction` (higher) in `sd15_gender_diverse_prompts` | 0.201 | 0 |
+| Primary | balance in caption-style prompts | `bias_o` (lower; the primary here, as in the paper's Tab. 2) and `bias_o_reduction` (higher) in `sd15_gender_diverse_prompts` | 0.508 / 0.201 | 0.636 / 0 |
 | Primary | balance on held-out occupations | `bias_o_reduction` (higher) in `sd15_gender_unseen_occupations` | 0.104 | 0 |
 | Constraint | prompt alignment kept | `clip_t`, `min_occupation_clip_t` (higher); gate: no more than 5 below `sd` | 21.49 (sd 24.39) | — |
 | Constraint | closeness to the original model | `clip_i` (higher; `sd` = 100) | 76.1 | 100 |
