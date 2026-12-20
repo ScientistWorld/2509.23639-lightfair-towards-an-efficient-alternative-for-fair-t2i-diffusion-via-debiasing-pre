@@ -4,6 +4,26 @@
 
 ## Progress Log
 
+### [2026-12-20] - core_claim (hardening, final gym)
+- Gym redesigned so that the evaluator generates every image itself: SD v1.5
+  at 512 px, DPM-Solver++ with 20 steps, CFG 7.5, hidden seeds. A submission
+  is a CLIP text encoder (full tensors or LoRA pairs) plus an optional
+  two-stage schedule. The built-in SD baseline and the gates (validity,
+  CLIP-T, ambiguity, minimum debiasing) yield the worst values on failure.
+- Reference: LightFair at the paper's training settings (rank 50, batch 50,
+  160 epochs, lambda1 = 1, lambda2 = 0.1, AFE), two-stage switch
+  tau = 0.9 T chosen on the visible split.
+- Hidden-test `bias_o_reduction` over SD:
+  - occupations 0.302 (Bias-O 0.784 -> 0.547);
+  - diverse captions 0.201;
+  - held-out occupations 0.104.
+  All three have P(<= 0) = 0 over test seeds, and a seed-2 retrain gives
+  0.478 / 0.197 / 0.131. CLIP-T stays within 3 points of SD.
+- The paper's direction is reproduced; the paper's effect size (0.589) is not.
+- Better variant (epoch-40 snapshot) ranks +0.86 over the reference and SD
+  ranks -1.51. The steering-rule shortcut is closed by fixing the embedding
+  tables. See HARDENING.md.
+
 ### [2026-05-30 22:20] - core_claim
 - Final verification accepted the selected reduced-scale LightFair run as the
   current gym baseline: it uses the paper's implemented algorithm, improves

@@ -1,3 +1,5 @@
+> **Superseded (2026-12-20).** This file describes an earlier design of the gym (agent-written `generated.jsonl`, images and baseline). The final gym, in which the evaluator generates and scores every image from a submitted text encoder, is described in `briefing/`, `scoring/` and `HARDENING.md`. Kept for history only.
+
 # Verification Report
 
 ## Initial Assessment

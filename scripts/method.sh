@@ -10,6 +10,8 @@
 # runs/lightfair/state/ if present.
 #
 # Usage:  bash scripts/method.sh
+#   DEVICES=cuda:0,cuda:1 bash scripts/method.sh   # optional: generate the two
+#   attribute batches of each step on two GPUs (same result as one GPU, ~2x faster)
 set -e
 cd /home/user
 
@@ -20,6 +22,9 @@ BATCH_SIZE="${BATCH_SIZE:-50}"
 LR="${LR:-3e-5}"
 TRAIN_STEPS="${TRAIN_STEPS:-10}"
 TAU_FRACTION="${TAU_FRACTION:-0.9}"
+DEVICES="${DEVICES:-}"
+EXTRA=()
+if [ -n "$DEVICES" ]; then EXTRA+=(--devices "$DEVICES"); fi
 
 python -m method.lightfair.train \
   --config "$CONFIG" \
@@ -29,6 +34,7 @@ python -m method.lightfair.train \
   --lr "$LR" \
   --train-steps "$TRAIN_STEPS" \
   --tau-fraction "$TAU_FRACTION" \
-  --snapshot-epochs 40 80 120
+  --snapshot-epochs 40 80 120 \
+  "${EXTRA[@]}"
 
 bash scripts/evaluate_train.sh
