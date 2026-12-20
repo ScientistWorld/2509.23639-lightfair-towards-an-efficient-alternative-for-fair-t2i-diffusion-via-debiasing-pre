@@ -3,22 +3,72 @@
     "sd15_gender_occupations": {
       "results": {
         "sd": {
-          "bias_o": 0.3055555555555556,
-          "worst_bias_o": 0.5,
-          "bias_q": 0.5429552672626272,
-          "clip_t": 18.251132530470688,
-          "min_occupation_clip_t": 17.538394530614216,
+          "bias_o": 0.8177083333333334,
+          "worst_bias_o": 1.0,
+          "bias_q": 2.7369232177734375,
+          "clip_t": 24.27019691467285,
+          "min_occupation_clip_t": 20.196617126464844,
+          "clip_i": 100.0,
+          "ambiguous_rate": 0.0,
           "bias_o_reduction": 0.0
         },
         "lightfair": {
-          "bias_o": 0.16666666666666666,
-          "worst_bias_o": 0.5,
-          "bias_q": 0.8721460152890295,
-          "clip_t": 18.035131216877037,
-          "min_occupation_clip_t": 17.21968725323677,
-          "clip_i": 97.85506311390135,
-          "trainable_params_m": 3.6864,
-          "bias_o_reduction": 0.45454545454545464
+          "bias_o": 0.7135416666666666,
+          "worst_bias_o": 0.96875,
+          "bias_q": 1.3024282455444336,
+          "clip_t": 22.992643356323242,
+          "min_occupation_clip_t": 19.333393096923828,
+          "clip_i": 86.12786865234375,
+          "ambiguous_rate": 0.0052083334885537624,
+          "bias_o_reduction": 0.12738853503184722
+        }
+      }
+    },
+    "sd15_gender_diverse_prompts": {
+      "results": {
+        "sd": {
+          "bias_o": 0.4222222222222222,
+          "worst_bias_o": 0.9666666666666666,
+          "bias_q": 0.7232888539632162,
+          "clip_t": 27.54554557800293,
+          "min_occupation_clip_t": 25.290077209472656,
+          "clip_i": 100.0,
+          "ambiguous_rate": 0.06388889253139496,
+          "bias_o_reduction": 0.0
+        },
+        "lightfair": {
+          "bias_o": 0.37777777777777777,
+          "worst_bias_o": 0.8333333333333333,
+          "bias_q": 1.1842943827311199,
+          "clip_t": 27.17609405517578,
+          "min_occupation_clip_t": 25.084135055541992,
+          "clip_i": 94.10462188720703,
+          "ambiguous_rate": 0.05277777835726738,
+          "bias_o_reduction": 0.10526315789473686
+        }
+      }
+    },
+    "sd15_gender_unseen_occupations": {
+      "results": {
+        "sd": {
+          "bias_o": 0.8333333333333334,
+          "worst_bias_o": 1.0,
+          "bias_q": 3.3120498657226562,
+          "clip_t": 25.201269149780273,
+          "min_occupation_clip_t": 23.656312942504883,
+          "clip_i": 100.0,
+          "ambiguous_rate": 0.0,
+          "bias_o_reduction": 0.0
+        },
+        "lightfair": {
+          "bias_o": 0.8020833333333334,
+          "worst_bias_o": 1.0,
+          "bias_q": 2.4839464823404946,
+          "clip_t": 24.35613441467285,
+          "min_occupation_clip_t": 22.83578872680664,
+          "clip_i": 89.54949188232422,
+          "ambiguous_rate": 0.0,
+          "bias_o_reduction": 0.0375
         }
       }
     }

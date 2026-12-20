@@ -1,6 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 action: submit
-gpus: 1
-test: true
+gpus: 2
+test: false
 milestone: core_claim
-notes: "Short check (<30 min) of new code before the main job: GPU picking, multi-worker attribute generation (must equal one worker), stop/resume on a time budget, transfer experiment in both evaluators, steering rule builder, analysis on real records."
+notes: "Main hardening check (resumable, deadline 345 min). S1 LightFair reference at paper settings (512 px, batch 50, 160 epochs, lr 3e-5 cosine, tau 3/4 T) on both GPUs; S2 official scores_train/test.json from runs/ alone + reference snapshots/tau variants (GPU A) and old reference, hard debias, steering rule x3, degenerate submissions (GPU B); S3 broad-training variant; S4 second-seed rerun; analysis after each stage."

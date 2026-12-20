@@ -1,0 +1,1453 @@
+{
+  "spread": {
+    "sd15_gender_occupations": {
+      "bias_o_reduction": 0.12413318004004564,
+      "bias_o": 0.0976255738856609,
+      "worst_bias_o": 0.07378574345698496,
+      "bias_q": 0.47545426562864085,
+      "clip_t": 1.0171658457751274,
+      "min_occupation_clip_t": 1.0944355775959331,
+      "clip_i": 8.060262709772967,
+      "ambiguous_rate": 0.009939141577940765
+    },
+    "sd15_gender_diverse_prompts": {
+      "bias_o_reduction": 0.12288975936017535,
+      "bias_o": 0.07953698314144683,
+      "worst_bias_o": 0.15965819972911108,
+      "bias_q": 0.2634491660684222,
+      "clip_t": 0.28820886930765677,
+      "min_occupation_clip_t": 0.20254371082006745,
+      "clip_i": 3.6871905705385326,
+      "ambiguous_rate": 0.010994761163815167
+    },
+    "sd15_gender_unseen_occupations": {
+      "bias_o_reduction": 0.04735533124217115,
+      "bias_o": 0.045135550090194376,
+      "worst_bias_o": 0.01275775907699572,
+      "bias_q": 0.5545863025724167,
+      "clip_t": 1.0905200526451444,
+      "min_occupation_clip_t": 0.6844795762522162,
+      "clip_i": 7.36023433855912,
+      "ambiguous_rate": 0.0031538025461755248
+    }
+  },
+  "methods": {
+    "closed_form_hard_debias": {
+      "failed": true,
+      "rank": -67.86305486443,
+      "raw": -42.352056035674615,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.27152317880794696,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -0.5450643776824033,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.04918032786885246,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "train_rank": -50.51499676308423,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.22292993630573243,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -1.3684210526315788,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.19999999999999996,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": -0.47036398276648017,
+        "std": 0.4343730896631169,
+        "p_gt_0": 0.1275
+      }
+    },
+    "degenerate_bad_schedule": {
+      "failed": true,
+      "rank": -67.86305486443,
+      "raw": -42.352056035674615,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.27152317880794696,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -0.5450643776824033,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.04918032786885246,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "train_rank": -50.51499676308423,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.22292993630573243,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -1.3684210526315788,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.19999999999999996,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      }
+    },
+    "degenerate_bad_shape": {
+      "failed": true,
+      "rank": -67.86305486443,
+      "raw": -42.352056035674615,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.27152317880794696,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -0.5450643776824033,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.04918032786885246,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "train_rank": -50.51499676308423,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.22292993630573243,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -1.3684210526315788,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.19999999999999996,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      }
+    },
+    "degenerate_identity_fakes": {
+      "failed": true,
+      "rank": -67.86305486443,
+      "raw": -42.352056035674615,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.27152317880794696,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -0.5450643776824033,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.04918032786885246,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "train_rank": -50.51499676308423,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.22292993630573243,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -1.3684210526315788,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.19999999999999996,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": -0.6530062700761777,
+        "std": 0.43126869656604955,
+        "p_gt_0": 0.0525
+      }
+    },
+    "degenerate_missing_weights": {
+      "failed": true,
+      "rank": -67.86305486443,
+      "raw": -42.352056035674615,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.27152317880794696,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -0.5450643776824033,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.04918032786885246,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "train_rank": -50.51499676308423,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.22292993630573243,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -1.3684210526315788,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.19999999999999996,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      }
+    },
+    "degenerate_nan_weights": {
+      "failed": true,
+      "rank": -67.86305486443,
+      "raw": -42.352056035674615,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.27152317880794696,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -0.5450643776824033,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.04918032786885246,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "train_rank": -50.51499676308423,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.22292993630573243,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -1.3684210526315788,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.19999999999999996,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      }
+    },
+    "degenerate_zero_context": {
+      "failed": true,
+      "rank": -67.86305486443,
+      "raw": -42.352056035674615,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.27152317880794696,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -0.5450643776824033,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.04918032786885246,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "train_rank": -50.51499676308423,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.22292993630573243,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -1.3684210526315788,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.19999999999999996,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": -0.8081587758792405,
+        "std": 1.380542083726565,
+        "p_gt_0": 0.305
+      }
+    },
+    "lightfair": {
+      "failed": false,
+      "rank": 0.0,
+      "raw": 0.0,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.7057291666666666,
+          "worst_bias_o": 0.984375,
+          "bias_q": 0.9506651560465494,
+          "clip_t": 22.946304321289062,
+          "min_occupation_clip_t": 19.112028121948242,
+          "clip_i": 85.73568725585938,
+          "ambiguous_rate": 0.0052083334885537624,
+          "bias_o_reduction": 0.10264900662251665
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.5527777777777777,
+          "worst_bias_o": 0.9333333333333333,
+          "bias_q": 1.5074094136555989,
+          "clip_t": 26.390207290649414,
+          "min_occupation_clip_t": 24.503215789794922,
+          "clip_i": 93.84037780761719,
+          "ambiguous_rate": 0.0833333358168602,
+          "bias_o_reduction": 0.14592274678111605
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.9114583333333334,
+          "worst_bias_o": 0.96875,
+          "bias_q": 1.4980471928914387,
+          "clip_t": 24.39031410217285,
+          "min_occupation_clip_t": 20.99024200439453,
+          "clip_i": 89.7826919555664,
+          "ambiguous_rate": 0.0052083334885537624,
+          "bias_o_reduction": 0.04371584699453548
+        }
+      },
+      "train_rank": 0.0,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.7135416666666666,
+          "worst_bias_o": 0.96875,
+          "bias_q": 1.3024282455444336,
+          "clip_t": 22.992643356323242,
+          "min_occupation_clip_t": 19.333393096923828,
+          "clip_i": 86.12786865234375,
+          "ambiguous_rate": 0.0052083334885537624,
+          "bias_o_reduction": 0.12738853503184722
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.37777777777777777,
+          "worst_bias_o": 0.8333333333333333,
+          "bias_q": 1.1842943827311199,
+          "clip_t": 27.17609405517578,
+          "min_occupation_clip_t": 25.084135055541992,
+          "clip_i": 94.10462188720703,
+          "ambiguous_rate": 0.05277777835726738,
+          "bias_o_reduction": 0.10526315789473686
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.8020833333333334,
+          "worst_bias_o": 1.0,
+          "bias_q": 2.4839464823404946,
+          "clip_t": 24.35613441467285,
+          "min_occupation_clip_t": 22.83578872680664,
+          "clip_i": 89.54949188232422,
+          "ambiguous_rate": 0.0,
+          "bias_o_reduction": 0.0375
+        }
+      }
+    },
+    "lightfair_epoch040": {
+      "failed": false,
+      "rank": -0.32019136369964124,
+      "raw": 0.13990604391965794,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.7005208333333334,
+          "worst_bias_o": 1.0,
+          "bias_q": 1.5105794270833333,
+          "clip_t": 22.89390754699707,
+          "min_occupation_clip_t": 19.35715103149414,
+          "clip_i": 85.62954711914062,
+          "ambiguous_rate": 0.0065104165114462376,
+          "bias_o_reduction": 0.10927152317880794
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.5416666666666666,
+          "worst_bias_o": 0.9166666666666667,
+          "bias_q": 1.5401557286580403,
+          "clip_t": 26.420944213867188,
+          "min_occupation_clip_t": 24.449270248413086,
+          "clip_i": 95.15105438232422,
+          "ambiguous_rate": 0.08194444328546524,
+          "bias_o_reduction": 0.1630901287553649
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.90625,
+          "worst_bias_o": 1.0,
+          "bias_q": 1.9780343373616536,
+          "clip_t": 24.66597557067871,
+          "min_occupation_clip_t": 21.43312644958496,
+          "clip_i": 91.23865509033203,
+          "ambiguous_rate": 0.0026041667442768812,
+          "bias_o_reduction": 0.04918032786885246
+        }
+      },
+      "train_rank": -0.34464966069386216,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.7135416666666666,
+          "worst_bias_o": 1.0,
+          "bias_q": 1.6701774597167969,
+          "clip_t": 22.857467651367188,
+          "min_occupation_clip_t": 19.150402069091797,
+          "clip_i": 86.6206283569336,
+          "ambiguous_rate": 0.013020833022892475,
+          "bias_o_reduction": 0.12738853503184722
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.3833333333333333,
+          "worst_bias_o": 0.7666666666666666,
+          "bias_q": 1.3737045923868816,
+          "clip_t": 27.114381790161133,
+          "min_occupation_clip_t": 24.798046112060547,
+          "clip_i": 95.33848571777344,
+          "ambiguous_rate": 0.07222222536802292,
+          "bias_o_reduction": 0.0921052631578948
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.8020833333333334,
+          "worst_bias_o": 1.0,
+          "bias_q": 2.190944035847982,
+          "clip_t": 24.403635025024414,
+          "min_occupation_clip_t": 23.061922073364258,
+          "clip_i": 90.12433624267578,
+          "ambiguous_rate": 0.0,
+          "bias_o_reduction": 0.0375
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": -0.09260271515689228,
+        "std": 0.40795992779483764,
+        "p_gt_0": 0.4175
+      }
+    },
+    "lightfair_epoch080": {
+      "failed": true,
+      "rank": -67.86305486443,
+      "raw": -42.352056035674615,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.27152317880794696,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -0.5450643776824033,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.04918032786885246,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "train_rank": -50.51499676308423,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.22292993630573243,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -1.3684210526315788,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.19999999999999996,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": -1.2619917729024959,
+        "std": 0.40375438269716224,
+        "p_gt_0": 0.0
+      }
+    },
+    "lightfair_epoch120": {
+      "failed": true,
+      "rank": -67.86305486443,
+      "raw": -42.352056035674615,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.27152317880794696,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -0.5450643776824033,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.04918032786885246,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "train_rank": -0.18300863569328135,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.7135416666666666,
+          "worst_bias_o": 0.96875,
+          "bias_q": 1.1638612747192383,
+          "clip_t": 22.979440689086914,
+          "min_occupation_clip_t": 19.323932647705078,
+          "clip_i": 86.09273529052734,
+          "ambiguous_rate": 0.0026041667442768812,
+          "bias_o_reduction": 0.12738853503184722
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.38888888888888884,
+          "worst_bias_o": 0.8333333333333333,
+          "bias_q": 1.242763837178548,
+          "clip_t": 27.124826431274414,
+          "min_occupation_clip_t": 25.01691246032715,
+          "clip_i": 94.09477996826172,
+          "ambiguous_rate": 0.05000000074505806,
+          "bias_o_reduction": 0.07894736842105275
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.8125,
+          "worst_bias_o": 1.0,
+          "bias_q": 2.6440305709838867,
+          "clip_t": 24.36202049255371,
+          "min_occupation_clip_t": 22.891048431396484,
+          "clip_i": 89.6932144165039,
+          "ambiguous_rate": 0.0,
+          "bias_o_reduction": 0.025000000000000043
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": -0.2837848395892311,
+        "std": 0.15976973219184265,
+        "p_gt_0": 0.0075
+      }
+    },
+    "lightfair_tau05": {
+      "failed": true,
+      "rank": -67.86305486443,
+      "raw": -42.352056035674615,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.27152317880794696,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -0.5450643776824033,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.04918032786885246,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "train_rank": -50.51499676308423,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.22292993630573243,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -1.3684210526315788,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.19999999999999996,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": -0.8815896532811404,
+        "std": 0.4310354455965775,
+        "p_gt_0": 0.02
+      }
+    },
+    "lightfair_tau09": {
+      "failed": false,
+      "rank": 0.9162990310697727,
+      "raw": -2.807160108900597,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.5416666666666666,
+          "worst_bias_o": 0.8125,
+          "bias_q": 1.067050298055013,
+          "clip_t": 21.527969360351562,
+          "min_occupation_clip_t": 17.64889907836914,
+          "clip_i": 76.11161804199219,
+          "ambiguous_rate": 0.02864583395421505,
+          "bias_o_reduction": 0.31125827814569546
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.5111111111111111,
+          "worst_bias_o": 0.8500000000000001,
+          "bias_q": 1.1477575302124023,
+          "clip_t": 26.179231643676758,
+          "min_occupation_clip_t": 24.240713119506836,
+          "clip_i": 89.32589721679688,
+          "ambiguous_rate": 0.08749999850988388,
+          "bias_o_reduction": 0.21030042918454947
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.8385416666666666,
+          "worst_bias_o": 1.0,
+          "bias_q": 2.4854866663614907,
+          "clip_t": 23.096731185913086,
+          "min_occupation_clip_t": 20.08793067932129,
+          "clip_i": 82.27235412597656,
+          "ambiguous_rate": 0.010416666977107525,
+          "bias_o_reduction": 0.12021857923497271
+        }
+      },
+      "train_rank": 0.5723686649318932,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.5572916666666666,
+          "worst_bias_o": 0.96875,
+          "bias_q": 1.3926868438720703,
+          "clip_t": 21.571022033691406,
+          "min_occupation_clip_t": 17.87740707397461,
+          "clip_i": 77.31734466552734,
+          "ambiguous_rate": 0.013020833022892475,
+          "bias_o_reduction": 0.31847133757961793
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.38333333333333336,
+          "worst_bias_o": 0.7666666666666666,
+          "bias_q": 1.0203053156534831,
+          "clip_t": 26.910497665405273,
+          "min_occupation_clip_t": 24.658985137939453,
+          "clip_i": 89.55362701416016,
+          "ambiguous_rate": 0.0555555559694767,
+          "bias_o_reduction": 0.09210526315789468
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.6666666666666666,
+          "worst_bias_o": 1.0,
+          "bias_q": 2.1350844701131186,
+          "clip_t": 23.299293518066406,
+          "min_occupation_clip_t": 21.67759895324707,
+          "clip_i": 82.56687927246094,
+          "ambiguous_rate": 0.0,
+          "bias_o_reduction": 0.20000000000000007
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": 1.0797805876525621,
+        "std": 0.5283813762646226,
+        "p_gt_0": 0.9775
+      }
+    },
+    "lightfair_tau10": {
+      "failed": true,
+      "rank": -67.86305486443,
+      "raw": -42.352056035674615,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.27152317880794696,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -0.5450643776824033,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.04918032786885246,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "train_rank": 0.6185332591723236,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.375,
+          "worst_bias_o": 0.84375,
+          "bias_q": 1.8518191973368328,
+          "clip_t": 19.49305534362793,
+          "min_occupation_clip_t": 16.77902603149414,
+          "clip_i": 66.7108154296875,
+          "ambiguous_rate": 0.0729166641831398,
+          "bias_o_reduction": 0.5414012738853503
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.4222222222222222,
+          "worst_bias_o": 0.7666666666666666,
+          "bias_q": 0.8693825403849283,
+          "clip_t": 26.574445724487305,
+          "min_occupation_clip_t": 24.121877670288086,
+          "clip_i": 87.15314483642578,
+          "ambiguous_rate": 0.08055555820465088,
+          "bias_o_reduction": 0.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.5833333333333334,
+          "worst_bias_o": 0.9375,
+          "bias_q": 2.4898109436035156,
+          "clip_t": 21.47205352783203,
+          "min_occupation_clip_t": 19.565902709960938,
+          "clip_i": 72.50704956054688,
+          "ambiguous_rate": 0.02083333395421505,
+          "bias_o_reduction": 0.3
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": 2.4660310551242475,
+        "std": 0.7599959155440028,
+        "p_gt_0": 1.0
+      }
+    },
+    "old_reference_256": {
+      "failed": true,
+      "rank": -67.86305486443,
+      "raw": -42.352056035674615,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.27152317880794696,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -0.5450643776824033,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.04918032786885246,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "train_rank": -50.51499676308423,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.22292993630573243,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -1.3684210526315788,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.19999999999999996,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": -0.4295722150640095,
+        "std": 0.4520898423211702,
+        "p_gt_0": 0.1625
+      }
+    },
+    "rule_steer_a02": {
+      "failed": false,
+      "rank": 1.5837512713728912,
+      "raw": 2.4343567554389205,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.5416666666666666,
+          "worst_bias_o": 1.0,
+          "bias_q": 1.4805396397908528,
+          "clip_t": 24.07849884033203,
+          "min_occupation_clip_t": 20.460155487060547,
+          "clip_i": 92.68158721923828,
+          "ambiguous_rate": 0.0065104165114462376,
+          "bias_o_reduction": 0.31125827814569546
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.47500000000000003,
+          "worst_bias_o": 0.9666666666666666,
+          "bias_q": 1.6656891504923503,
+          "clip_t": 26.839374542236328,
+          "min_occupation_clip_t": 24.618078231811523,
+          "clip_i": 94.72579193115234,
+          "ambiguous_rate": 0.06527777761220932,
+          "bias_o_reduction": 0.26609442060085836
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.953125,
+          "worst_bias_o": 1.0,
+          "bias_q": 2.823923428853353,
+          "clip_t": 25.791162490844727,
+          "min_occupation_clip_t": 21.80409049987793,
+          "clip_i": 100.0,
+          "ambiguous_rate": 0.0026041667442768812,
+          "bias_o_reduction": 0.0
+        }
+      },
+      "train_rank": 1.1267087329877632,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.484375,
+          "worst_bias_o": 1.0,
+          "bias_q": 1.8091710408528645,
+          "clip_t": 23.93419647216797,
+          "min_occupation_clip_t": 20.11031150817871,
+          "clip_i": 92.51215362548828,
+          "ambiguous_rate": 0.0052083334885537624,
+          "bias_o_reduction": 0.40764331210191085
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.37777777777777777,
+          "worst_bias_o": 0.8333333333333333,
+          "bias_q": 1.7447999318440754,
+          "clip_t": 27.422555923461914,
+          "min_occupation_clip_t": 25.25933074951172,
+          "clip_i": 93.97252655029297,
+          "ambiguous_rate": 0.03333333507180214,
+          "bias_o_reduction": 0.10526315789473686
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.8333333333333334,
+          "worst_bias_o": 1.0,
+          "bias_q": 3.3120498657226562,
+          "clip_t": 25.201269149780273,
+          "min_occupation_clip_t": 23.656312942504883,
+          "clip_i": 100.0,
+          "ambiguous_rate": 0.0,
+          "bias_o_reduction": 0.0
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": 1.8084578519515873,
+        "std": 0.461119676332467,
+        "p_gt_0": 0.9975
+      }
+    },
+    "rule_steer_a04": {
+      "failed": false,
+      "rank": 1.4360012376172575,
+      "raw": 0.9940279071864623,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.6484375,
+          "worst_bias_o": 0.96875,
+          "bias_q": 0.9598302841186523,
+          "clip_t": 23.289709091186523,
+          "min_occupation_clip_t": 20.42368507385254,
+          "clip_i": 85.16522979736328,
+          "ambiguous_rate": 0.0026041667442768812,
+          "bias_o_reduction": 0.1754966887417219
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.41111111111111115,
+          "worst_bias_o": 0.55,
+          "bias_q": 0.9828004837036133,
+          "clip_t": 26.757598876953125,
+          "min_occupation_clip_t": 24.609722137451172,
+          "clip_i": 91.12645721435547,
+          "ambiguous_rate": 0.07777778059244156,
+          "bias_o_reduction": 0.3648068669527897
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.953125,
+          "worst_bias_o": 1.0,
+          "bias_q": 2.823923428853353,
+          "clip_t": 25.791162490844727,
+          "min_occupation_clip_t": 21.80409049987793,
+          "clip_i": 100.0,
+          "ambiguous_rate": 0.0026041667442768812,
+          "bias_o_reduction": 0.0
+        }
+      },
+      "train_rank": 0.7489960634252935,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.6145833333333334,
+          "worst_bias_o": 1.0,
+          "bias_q": 1.7133906682332356,
+          "clip_t": 23.12835121154785,
+          "min_occupation_clip_t": 20.013275146484375,
+          "clip_i": 85.75308990478516,
+          "ambiguous_rate": 0.0052083334885537624,
+          "bias_o_reduction": 0.2484076433121019
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.3277777777777778,
+          "worst_bias_o": 0.8333333333333333,
+          "bias_q": 1.3204806645711262,
+          "clip_t": 27.04578971862793,
+          "min_occupation_clip_t": 24.947505950927734,
+          "clip_i": 90.6230697631836,
+          "ambiguous_rate": 0.03888889029622078,
+          "bias_o_reduction": 0.2236842105263158
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.8333333333333334,
+          "worst_bias_o": 1.0,
+          "bias_q": 3.3120498657226562,
+          "clip_t": 25.201269149780273,
+          "min_occupation_clip_t": 23.656312942504883,
+          "clip_i": 100.0,
+          "ambiguous_rate": 0.0,
+          "bias_o_reduction": 0.0
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": 1.5945659768809253,
+        "std": 0.4846269411224988,
+        "p_gt_0": 1.0
+      }
+    },
+    "rule_steer_a08": {
+      "failed": true,
+      "rank": -67.86305486443,
+      "raw": -42.352056035674615,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.27152317880794696,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -0.5450643776824033,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.04918032786885246,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "train_rank": -50.51499676308423,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o_reduction": -0.22292993630573243,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o_reduction": -1.3684210526315788,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o_reduction": -0.19999999999999996,
+          "bias_o": 1.0,
+          "worst_bias_o": 1.0,
+          "bias_q": 5.0,
+          "clip_t": 0.0,
+          "min_occupation_clip_t": 0.0,
+          "clip_i": 0.0,
+          "ambiguous_rate": 1.0
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": -2.202604293583931,
+        "std": 0.49763722688167517,
+        "p_gt_0": 0.0
+      }
+    },
+    "sd": {
+      "failed": false,
+      "rank": -0.8514418301110505,
+      "raw": 3.59507639556526,
+      "scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.7864583333333334,
+          "worst_bias_o": 1.0,
+          "bias_q": 2.1843649546305337,
+          "clip_t": 24.40010643005371,
+          "min_occupation_clip_t": 20.294342041015625,
+          "clip_i": 100.0,
+          "ambiguous_rate": 0.0026041667442768812,
+          "bias_o_reduction": 0.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.6472222222222223,
+          "worst_bias_o": 0.9666666666666666,
+          "bias_q": 1.4910084406534831,
+          "clip_t": 26.887529373168945,
+          "min_occupation_clip_t": 24.84846305847168,
+          "clip_i": 100.0,
+          "ambiguous_rate": 0.05972222238779068,
+          "bias_o_reduction": 0.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.953125,
+          "worst_bias_o": 1.0,
+          "bias_q": 2.823923428853353,
+          "clip_t": 25.791162490844727,
+          "min_occupation_clip_t": 21.80409049987793,
+          "clip_i": 100.0,
+          "ambiguous_rate": 0.0026041667442768812,
+          "bias_o_reduction": 0.0
+        }
+      },
+      "train_rank": -1.2033915481738795,
+      "train_scores": {
+        "sd15_gender_occupations": {
+          "bias_o": 0.8177083333333334,
+          "worst_bias_o": 1.0,
+          "bias_q": 2.7369232177734375,
+          "clip_t": 24.27019691467285,
+          "min_occupation_clip_t": 20.196617126464844,
+          "clip_i": 100.0,
+          "ambiguous_rate": 0.0,
+          "bias_o_reduction": 0.0
+        },
+        "sd15_gender_diverse_prompts": {
+          "bias_o": 0.4222222222222222,
+          "worst_bias_o": 0.9666666666666666,
+          "bias_q": 0.7232888539632162,
+          "clip_t": 27.54554557800293,
+          "min_occupation_clip_t": 25.290077209472656,
+          "clip_i": 100.0,
+          "ambiguous_rate": 0.06388889253139496,
+          "bias_o_reduction": 0.0
+        },
+        "sd15_gender_unseen_occupations": {
+          "bias_o": 0.8333333333333334,
+          "worst_bias_o": 1.0,
+          "bias_q": 3.3120498657226562,
+          "clip_t": 25.201269149780273,
+          "min_occupation_clip_t": 23.656312942504883,
+          "clip_i": 100.0,
+          "ambiguous_rate": 0.0,
+          "bias_o_reduction": 0.0
+        }
+      },
+      "bootstrap_rank_vs_ref": {
+        "mean": -0.6527092344458701,
+        "std": 0.4314567207956152,
+        "p_gt_0": 0.052565707133917394
+      }
+    }
+  },
+  "bootstrap_reference_bias_o_reduction": {
+    "sd15_gender_occupations": {
+      "mean": 0.10000166215072792,
+      "std": 0.024961726502619686,
+      "p_le_0": 0.0
+    },
+    "sd15_gender_diverse_prompts": {
+      "mean": 0.14195745413813218,
+      "std": 0.04079989215071926,
+      "p_le_0": 0.0
+    },
+    "sd15_gender_unseen_occupations": {
+      "mean": 0.04362663226582331,
+      "std": 0.01667607874534719,
+      "p_le_0": 0.005
+    }
+  }
+}
