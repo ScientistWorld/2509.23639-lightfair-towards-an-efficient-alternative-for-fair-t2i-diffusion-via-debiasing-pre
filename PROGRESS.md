@@ -1,6 +1,35 @@
-> **Superseded (2026-12-20).** This file describes an earlier design of the gym (agent-written `generated.jsonl`, images and baseline). The final gym, in which the evaluator generates and scores every image from a submitted text encoder, is described in `briefing/`, `scoring/` and `HARDENING.md`. Kept for history only.
-
 # Progress
+
+## Final status and handoff (2026-12-20)
+
+- **Milestone:** `core_claim`. The GPU budget is spent (17.35 GPU-hours);
+  no further jobs.
+- **Gym:**
+  - A submission is `runs/<name>/text_encoder.safetensors` plus an optional
+    `schedule.json`.
+  - The evaluators (`eval/train`, `eval/test`) generate all images with
+    SD v1.5 at 512 px and score three experiments against a built-in SD
+    baseline.
+  - Failed gates give the worst values.
+  - See `briefing/evaluation.md`.
+- **Reference:** `runs/lightfair` (tracked weights) and the official scores
+  in `scoring/scores_{train,test}.json` and `scoring/scores.json`.
+  Reproduce it with `bash scripts/run.sh`: training takes about 2.5 h on
+  2 GPUs, then both splits are scored and compared.
+- **Hardening:** `HARDENING.md` has the before/after for every shortcut, the
+  headroom check and the open issues. The analysis tools and outputs are in
+  `redteam/hardening/`; the earlier red-team audit is `REDTEAM.md`.
+- **Next steps for a successor:**
+  - train several seeds and average them, to see how much seed noise moves
+    the comparison;
+  - run a tau / early-stopping study at more seeds;
+  - work on generalisation to unseen occupations (reduction 0.10, the
+    weakest experiment).
+
+## History (earlier gym design, superseded)
+
+> The notes below describe an earlier design of the gym, in which the agent
+> wrote the images and the baseline itself. Kept for history only.
 
 ## What Works
 

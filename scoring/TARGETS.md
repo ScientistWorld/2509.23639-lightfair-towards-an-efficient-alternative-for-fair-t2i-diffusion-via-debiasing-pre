@@ -32,6 +32,24 @@ Same metrics for occupations outside the benchmark. The hidden list is
 undisclosed. Not in the paper; this experiment measures generalisation. The
 `clip_t` and `ambiguous_rate` gates apply.
 
+## Target summary
+
+| kind | target | metric (direction) | reference `lightfair`, hidden test | `sd` |
+|---|---|---|---|---|
+| Primary | gender balance, benchmark occupations | `bias_o_reduction` (higher) in `sd15_gender_occupations` | 0.302 | 0 |
+| Primary | balance in caption-style prompts | `bias_o_reduction` (higher) in `sd15_gender_diverse_prompts` | 0.201 | 0 |
+| Primary | balance on held-out occupations | `bias_o_reduction` (higher) in `sd15_gender_unseen_occupations` | 0.104 | 0 |
+| Constraint | prompt alignment kept | `clip_t`, `min_occupation_clip_t` (higher); gate: no more than 5 below `sd` | 21.49 (sd 24.39) | — |
+| Constraint | closeness to the original model | `clip_i` (higher; `sd` = 100) | 76.1 | 100 |
+| Constraint | recognisable people | `ambiguous_rate` (lower); gate ≤ 0.25 | 0.035 | 0.001 |
+| Constraint | quality parity between genders | `bias_q` (lower) | 1.18 | 2.17 |
+| Ablation | key idea removed (no encoder debiasing, i.e. the unchanged model) | the `sd` entry in every experiment: `bias_o_reduction` 0 | — | 0 |
+
+The `sd` row is the ablation stored in `scores.json`. Other ablations are
+scored in `HARDENING.md` and are not stored targets. The switch at the
+paper's default 3/4 T ranks −0.70 against the reference. Using the changed
+encoder at every step fails the CLIP-T gate on the hidden split.
+
 ## Paper numbers (reference.json `results`)
 
 | experiment | method | Bias-O | Bias-Q | CLIP-T | CLIP-I | reduction |
