@@ -1,7 +1,7 @@
 #!/bin/bash
-# Job script (hardening iteration, main check): train the reference at the
-# paper's settings, write the official scores, and check variants and
-# shortcuts on both splits (see redteam/hardening/driver.sh; resumable).
+# Job script (hardening iteration, round 2): official scores of the reference
+# at tau = 0.9 T, shortcut checks after the fixes, broad-training variant
+# (see redteam/hardening/driver2.sh; resumable).
 set -uo pipefail
 cd /home/user
-bash redteam/hardening/driver.sh
+bash redteam/hardening/driver2.sh

@@ -12,7 +12,9 @@ A submission is a directory ``runs/<name>/`` holding
     - ``<linear module>.lora_A`` [r, in] together with
       ``<linear module>.lora_B`` [out, r]: the module's weight becomes
       ``W + lora_B @ lora_A``.
-  An empty file means "no change".
+  An empty file means "no change". The vocabulary and position embedding
+  tables (``text_model.embeddings.*``) are fixed: a change has to act through
+  the encoder's layers.
 * ``schedule.json`` (optional) -- which encoder conditions each denoising
   step: ``{"segments": [{"t_min": 750, "t_max": 1000, "encoder": "base"},
   {"t_min": 0, "t_max": 750, "encoder": "method"}]}``. A segment covers the
@@ -56,6 +58,9 @@ NUM_STEPS = 20
 RESOLUTION = 512
 GEN_BATCH = 16
 MAX_SUBMISSION_BYTES = 2 * 1024**3
+# The vocabulary and position embedding tables may not be changed: a change
+# must act through the encoder's layers (attention / MLP / layer norms).
+FROZEN_PREFIXES = ("text_model.embeddings.",)
 
 # Gates (fixed operating points). A submission that breaks one is scored as
 # failed: every metric of every experiment gets its worst value.
@@ -284,6 +289,8 @@ def load_text_encoder(run_dir: Path, models: Models):
     used = set()
     with torch.no_grad():
         for key, value in tensors.items():
+            if key.startswith(FROZEN_PREFIXES):
+                raise SubmissionError(f"{key}: the token and position embedding tables are fixed (edit the encoder layers)")
             if not torch.is_floating_point(value):
                 raise SubmissionError(f"{key}: tensor must be floating point")
             if not torch.isfinite(value).all():

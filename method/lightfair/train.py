@@ -48,7 +48,7 @@ def parse_args():
     p.add_argument("--train-steps", type=int, default=10, help="denoising steps for training images")
     p.add_argument("--guidance-scale", type=float, default=7.5)
     p.add_argument("--resolution", type=int, default=512)
-    p.add_argument("--tau-fraction", type=float, default=0.75, help="two-stage switch written to schedule.json")
+    p.add_argument("--tau-fraction", type=float, default=0.9, help="two-stage switch tau / T written to schedule.json (see README)")
     p.add_argument("--save-every", type=int, default=5)
     p.add_argument("--snapshot-epochs", type=int, nargs="*", default=[])
     p.add_argument("--max-occupations", type=int, default=0)

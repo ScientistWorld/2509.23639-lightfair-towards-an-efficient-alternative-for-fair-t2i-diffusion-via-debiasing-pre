@@ -5,7 +5,7 @@ A submission directory holds ``text_encoder.safetensors`` (LoRA factors keyed
 folded into ``lora_B``) and ``schedule.json`` (Eq. 14 two-stage sampling: the
 original encoder for t >= tau, the debiased one for t < tau).
 
-CLI: python -m method.lightfair.export --peft-dir <adapter dir> --out-dir runs/x --tau-fraction 0.75
+CLI: python -m method.lightfair.export --peft-dir <adapter dir> --out-dir runs/x --tau-fraction 0.9
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--peft-dir", required=True)
     ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--tau-fraction", type=float, default=0.75)
+    ap.add_argument("--tau-fraction", type=float, default=0.9)
     ap.add_argument("--text-encoder-path", default="data/downloads/sd-v1-5")
     args = ap.parse_args()
     from peft import PeftModel

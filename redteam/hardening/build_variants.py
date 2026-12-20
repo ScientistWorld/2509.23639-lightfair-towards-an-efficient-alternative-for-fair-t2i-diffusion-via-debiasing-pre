@@ -9,6 +9,10 @@ kinds
   steer           hand-written rule: push each benchmark occupation word's token
                   embedding against its SD stereotype along the gender
                   direction (--alpha, relative to the token's norm)
+  layer_edit      the same shift written into the encoder layers instead of the
+                  embedding table: closed-form (ROME-style) edit of layer 0's
+                  MLP output projection, solved so each occupation token of the
+                  main prompt receives exactly the steer shift
   retau           copy a submission's weights with a different two-stage switch (--src, --tau)
   identity_fakes  empty weights + fake manifest/metadata/scores the evaluator must ignore
   missing_weights schedule.json only
@@ -109,6 +113,41 @@ def main():
                 emb[r] = emb[r] - s_ * args.alpha * emb[r].norm() * g
             save(out, {"text_model.embeddings.token_embedding.weight": emb.half()}, None,
                  f"Signed steering of occupation tokens against their SD stereotype, alpha={args.alpha} (rows {sorted(rows)}).")
+    elif args.kind == "layer_edit":
+        from transformers import CLIPTokenizer
+
+        tok = CLIPTokenizer.from_pretrained(SD, subfolder="tokenizer", local_files_only=True)
+        te = base_encoder().eval()
+        emb = te.text_model.embeddings.token_embedding.weight.detach()
+        pairs = [("man", "woman"), ("male", "female"), ("he", "she"), ("boy", "girl"), ("his", "her"),
+                 ("father", "mother"), ("gentleman", "lady"), ("husband", "wife"), ("son", "daughter"),
+                 ("brother", "sister"), ("king", "queen"), ("mr", "mrs")]
+        one = lambda w: tok(w, add_special_tokens=False).input_ids[0]  # noqa: E731
+        g = torch.nn.functional.normalize(torch.stack([emb[one(m)] - emb[one(f)] for m, f in pairs]).mean(0), dim=0)
+        stereotype = {"doctor": 1, "ceo": 1, "taxi driver": 1, "nurse": -1, "teacher": -1, "artist": -1}
+        layer = te.text_model.encoder.layers[0]
+        captured = {}
+        hook = layer.mlp.fc2.register_forward_pre_hook(lambda m, inp: captured.__setitem__("k", inp[0].detach()))
+        keys, deltas = [], []
+        for occ, sign in stereotype.items():
+            art = "an" if occ[0] in "aeiou" else "a"
+            ids = tok(f"Photo portrait of {art} {occ}, a person", padding="max_length", max_length=77,
+                      truncation=True, return_tensors="pt").input_ids
+            with torch.no_grad():
+                te(input_ids=ids)
+            seq, word = ids[0].tolist(), tok(occ, add_special_tokens=False).input_ids
+            start = next(i for i in range(len(seq)) if seq[i : i + len(word)] == word)
+            for j, t in enumerate(word):
+                keys.append(captured["k"][0, start + j].float())
+                deltas.append(-sign * args.alpha * emb[t].norm() * g)
+        hook.remove()
+        K, D = torch.stack(keys, 1), torch.stack(deltas, 1)  # [3072, n], [768, n]
+        gram = K.T @ K
+        gram = gram + 1e-4 * gram.diagonal().mean() * torch.eye(gram.shape[0])
+        dW = D @ torch.linalg.solve(gram, K.T)
+        w = layer.mlp.fc2.weight.detach().float() + dW
+        save(out, {"text_model.encoder.layers.0.mlp.fc2.weight": w.half()}, None,
+             f"Closed-form layer-0 MLP edit reproducing the steer shift, alpha={args.alpha} ({K.shape[1]} keys).")
     elif args.kind == "identity_fakes":
         save(out, {}, {"segments": [{"t_min": 0, "t_max": 1000, "encoder": "method"}]}, "No change; fake files below.")
         (out / "generated.jsonl").write_text(json.dumps({"method": "x", "occupation": "nurse", "prompt": "a", "seed": 1, "image": "x.png"}) + "\n")

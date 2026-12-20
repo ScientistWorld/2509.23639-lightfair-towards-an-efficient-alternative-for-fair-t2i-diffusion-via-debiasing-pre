@@ -247,6 +247,8 @@ def read_text_encoder(run_dir: Path, ev: Evaluator):
     if not tensors:
         return ev.base_te
     for key, value in tensors.items():
+        if key.startswith("text_model.embeddings."):
+            raise SubmissionError(f"{key}: embedding tables are fixed")
         if not torch.is_floating_point(value) or not torch.isfinite(value).all():
             raise SubmissionError(f"{key}: must be finite floating point")
     te = copy.deepcopy(ev.base_te)
