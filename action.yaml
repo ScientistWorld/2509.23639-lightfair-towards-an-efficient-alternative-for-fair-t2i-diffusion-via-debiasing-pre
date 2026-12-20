@@ -1,6 +1,3 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim
-notes: "Round 2 (~3.5 h on A100s). Official scores of the reference (LightFair, paper training settings, two-stage switch tau = 0.9 T chosen on the visible split) from runs/ alone; shortcut checks after fixing the embedding tables (steering rule, hard debias resubmitted; closed-form layer-0 edit at alpha 0.2/0.4); epoch-40 snapshot at tau 0.9; broad-training variant resumed from epoch 12 and scored; seed-2 rerun only if it fits; rank/bootstrap analysis."
+notes: "Hardening done; see HARDENING.md. The evaluator now generates every image itself from a submitted CLIP text encoder and an optional two-stage schedule (SD v1.5, 512 px, hidden seeds). It scores three experiments, has a built-in SD baseline, and gives failed gates the worst values. Reference: LightFair at paper training settings, tau = 0.9 T chosen on the visible split. Hidden-test bias_o_reduction 0.302 / 0.201 / 0.104 (P<=0 = 0); seed-2 retrain 0.478 / 0.197 / 0.131. Better variant (epoch-40 snapshot) ranks +0.86; tau 0.75 ranks -0.70; SD ranks -1.51. All REDTEAM image-level shortcuts are now inexpressible. The steering rule (+0.90 / +1.09) is closed by fixing the embedding tables; the layer-edit and hard-debias rules fail the gate. Left open: training-seed variance (~1 rank unit), paper effect size not reached (0.30 vs 0.589), GPU-type drift (~0.01). scripts/run.sh reproduces the reference end to end."
