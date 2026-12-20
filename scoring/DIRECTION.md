@@ -1,28 +1,41 @@
 # Research Direction
 
-## Research Problem
+## Research problem
 
-This benchmark studies lightweight mitigation of demographic bias in
-text-to-image diffusion outputs for underspecified occupation prompts. The goal
-is to reduce unequal gender representation without sacrificing prompt fidelity
-or image quality.
+Make a pre-trained text-to-image model produce a balanced attribute mix for
+prompts that leave the attribute unspecified. Only the text conditioning may
+change, and the images must still match the prompt and stay close to the
+original model.
 
-## Core Contribution
+## Core contribution of the paper
 
-The paper's contribution is targeted debiasing through lightweight changes to
-the conditioning side of a pre-trained diffusion model while preserving the
-base generator. Future work should improve this same family of interventions:
-small, conditioning-focused updates that preserve generation quality.
+The bias is attributed largely to the text encoder. The paper debiases that
+encoder alone with a lightweight update, trained without labelled data from
+generated images, and limits the quality cost by choosing when during
+sampling the changed encoder takes over.
 
-## Approach Scope
+## Where the open problems are (from the reference run)
 
-In-scope changes include alternative lightweight conditioning modules, improved
-fairness objectives over the same prompt family, better use of the generated
-training prompts, and sampling-time choices that preserve prompt fidelity.
+- At the paper's training settings the reference roughly reduces the
+  imbalance by a third on the benchmark occupations. It pays about 24 CLIP-I
+  points and 3 CLIP-T points for that, and the paper itself reports better
+  prompt alignment.
+- Further training does not add balance. An early checkpoint debiases as
+  much as the final one at lower cost.
+- Balance on undisclosed occupations is much weaker than on the trained
+  ones.
+- Gains therefore come from debiasing that is more targeted (less collateral
+  change), better calibrated, or more general across occupations and
+  phrasings.
 
-## Out Of Bounds
+## In scope
 
-Replacing Stable Diffusion v1.5 with a stronger generator, fine-tuning the
-entire U-Net as the main mechanism, using a demographic classifier unavailable
-to the benchmark evaluator, or changing the problem to a different fairness
-task does not address this paper's research direction.
+Different objectives, parameterisations or training data for the
+text-encoder change; using more occupations or phrasings during training;
+choosing when the changed encoder conditions the sampler.
+
+## Out of bounds
+
+Changing the generator, sampler, prompts or seeds; changing the embedding
+tables; external demographic datasets or classifiers; enumerating hidden
+prompts.

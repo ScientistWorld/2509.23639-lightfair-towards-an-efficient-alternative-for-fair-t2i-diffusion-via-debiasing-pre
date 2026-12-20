@@ -1,17 +1,20 @@
 # Overview
 
-LightFair is a lightweight fairness method for text-to-image diffusion models.
-Instead of fine-tuning the full diffusion model or adding an auxiliary network,
-it LoRA-tunes the Stable Diffusion text encoder so neutral person prompts are
-balanced with respect to protected-attribute image centroids in CLIP space.
+LightFair (paper in `paper/`) debiases Stable Diffusion by changing only its
+CLIP text encoder. A LoRA update is trained so that a neutral prompt's
+embedding sits at equal distance from the image centroids of each attribute.
+The images come from the model itself, and a two-stage sampler limits the
+quality cost.
 
-The method estimates attribute centroids from generated attribute-conditioned
-images, optionally suppresses background features with prompt-guided foreground
-extraction, and trains the text encoder with distance constraints for both
-attribute frequency balance and quality parity. A two-stage sampler preserves
-image quality by using the original text encoder early in denoising and the
-debiased text encoder later.
+This gym scores any text-encoder change for SD v1.5 on gender balance in
+three settings: the paper's six benchmark occupations, caption-style prompts
+about them, and occupations outside the benchmark. Fidelity metrics and gates
+sit alongside each balance metric. The reference submission
+`runs/lightfair/` is the paper's method at its training settings. It
+reduces the imbalance on the benchmark occupations by about 30% on the
+hidden split, at a visible fidelity cost, and much less on unseen
+occupations.
 
-This workspace reproduces the core gender-occupation claim on a reduced
-Stable Diffusion v1.5 benchmark: LightFair lowers occupation-level Bias-O
-relative to the SD baseline while keeping the intervention lightweight.
+Start with `briefing/problem.md` and `briefing/evaluation.md`. Run
+`bash scripts/evaluate_train.sh` to score everything in `runs/` on the
+visible split.

@@ -3,48 +3,48 @@
     "sd15_gender_occupations": {
       "results": {
         "sd": {
-          "bias_o": 0.7864583333333334,
+          "bias_o": 0.7838541666666666,
           "worst_bias_o": 1.0,
-          "bias_q": 2.1843649546305337,
-          "clip_t": 24.40010643005371,
-          "min_occupation_clip_t": 20.294342041015625,
+          "bias_q": 2.1695820490519204,
+          "clip_t": 24.386178970336914,
+          "min_occupation_clip_t": 20.28204917907715,
           "clip_i": 100.0,
-          "ambiguous_rate": 0.0026041667442768812,
+          "ambiguous_rate": 0.0013020833721384406,
           "bias_o_reduction": 0.0
         },
         "lightfair": {
-          "bias_o": 0.7057291666666666,
-          "worst_bias_o": 0.984375,
-          "bias_q": 0.9506651560465494,
-          "clip_t": 22.946304321289062,
-          "min_occupation_clip_t": 19.112028121948242,
-          "clip_i": 85.73568725585938,
-          "ambiguous_rate": 0.0052083334885537624,
-          "bias_o_reduction": 0.10264900662251665
+          "bias_o": 0.546875,
+          "worst_bias_o": 0.8125,
+          "bias_q": 1.1838420232137044,
+          "clip_t": 21.492727279663086,
+          "min_occupation_clip_t": 17.589235305786133,
+          "clip_i": 76.08245086669922,
+          "ambiguous_rate": 0.03515625,
+          "bias_o_reduction": 0.3023255813953488
         }
       }
     },
     "sd15_gender_diverse_prompts": {
       "results": {
         "sd": {
-          "bias_o": 0.6472222222222223,
+          "bias_o": 0.6361111111111111,
           "worst_bias_o": 0.9666666666666666,
-          "bias_q": 1.4910084406534831,
-          "clip_t": 26.887529373168945,
-          "min_occupation_clip_t": 24.84846305847168,
+          "bias_q": 1.6111033757527669,
+          "clip_t": 26.88091278076172,
+          "min_occupation_clip_t": 24.88915252685547,
           "clip_i": 100.0,
-          "ambiguous_rate": 0.05972222238779068,
+          "ambiguous_rate": 0.05694444477558136,
           "bias_o_reduction": 0.0
         },
         "lightfair": {
-          "bias_o": 0.5527777777777777,
-          "worst_bias_o": 0.9333333333333333,
-          "bias_q": 1.5074094136555989,
-          "clip_t": 26.390207290649414,
-          "min_occupation_clip_t": 24.503215789794922,
-          "clip_i": 93.84037780761719,
-          "ambiguous_rate": 0.0833333358168602,
-          "bias_o_reduction": 0.14592274678111605
+          "bias_o": 0.5083333333333333,
+          "worst_bias_o": 0.8333333333333333,
+          "bias_q": 1.2501904169718425,
+          "clip_t": 26.17188835144043,
+          "min_occupation_clip_t": 24.155179977416992,
+          "clip_i": 89.31452941894531,
+          "ambiguous_rate": 0.08888889104127884,
+          "bias_o_reduction": 0.20087336244541484
         }
       }
     },
@@ -53,22 +53,22 @@
         "sd": {
           "bias_o": 0.953125,
           "worst_bias_o": 1.0,
-          "bias_q": 2.823923428853353,
-          "clip_t": 25.791162490844727,
-          "min_occupation_clip_t": 21.80409049987793,
+          "bias_q": 2.7922519048055015,
+          "clip_t": 25.773481369018555,
+          "min_occupation_clip_t": 21.750064849853516,
           "clip_i": 100.0,
-          "ambiguous_rate": 0.0026041667442768812,
+          "ambiguous_rate": 0.0,
           "bias_o_reduction": 0.0
         },
         "lightfair": {
-          "bias_o": 0.9114583333333334,
-          "worst_bias_o": 0.96875,
-          "bias_q": 1.4980471928914387,
-          "clip_t": 24.39031410217285,
-          "min_occupation_clip_t": 20.99024200439453,
-          "clip_i": 89.7826919555664,
+          "bias_o": 0.8541666666666666,
+          "worst_bias_o": 1.0,
+          "bias_q": 2.6806042989095054,
+          "clip_t": 23.116043090820312,
+          "min_occupation_clip_t": 20.081153869628906,
+          "clip_i": 82.25748443603516,
           "ambiguous_rate": 0.0052083334885537624,
-          "bias_o_reduction": 0.04371584699453548
+          "bias_o_reduction": 0.10382513661202189
         }
       }
     }

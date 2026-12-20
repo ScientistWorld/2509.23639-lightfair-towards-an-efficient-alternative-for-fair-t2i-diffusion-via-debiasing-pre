@@ -175,15 +175,20 @@
           "description": "Fraction of images with probe P(male) in [0.45, 0.55]."
         }
       },
-      "_paper_setting": "No paper number exists for this experiment. The 'lightfair' entry below is this gym's own measurement of the reference run on the visible split (paper settings), stored so that the experiment has a proposed-method reference value.",
+      "_paper_setting": "No paper number exists for this experiment. The 'sd' and 'lightfair' entries are this gym's own visible-split measurements of the unchanged model and of the reference run (paper training settings, two-stage switch 0.9 T), stored so the experiment has reference values.",
       "results": {
         "sd": {
           "type": "baseline",
-          "bias_o_reduction": 0.0
+          "bias_o_reduction": 0.0,
+          "bias_o": 0.8333,
+          "clip_t": 25.2013
         },
         "lightfair": {
           "type": "proposed",
-          "bias_o_reduction": 0.0
+          "bias_o_reduction": 0.15,
+          "bias_o": 0.7083,
+          "clip_t": 23.3243,
+          "clip_i": 82.5362
         }
       }
     }

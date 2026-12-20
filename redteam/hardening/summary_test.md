@@ -1,21 +1,29 @@
 | method | failed | test rank | boot mean ± std | P(>ref) | train rank | raw |
 |---|---|---|---|---|---|---|
-| rule_steer_a02 | False | +1.58 | +1.81 ± 0.46 | 1.00 | +1.13 | +2.434 |
-| rule_steer_a04 | False | +1.44 | +1.59 ± 0.48 | 1.00 | +0.75 | +0.994 |
-| lightfair_tau09 | False | +0.92 | +1.08 ± 0.53 | 0.98 | +0.57 | -2.807 |
+| rule_steer_a04 | False | +1.09 | +0.99 ± 0.47 | 0.99 | +1.10 | +3.876 |
+| lightfair_seed2 | False | +1.03 | +0.83 ± 0.45 | 0.98 |  | -0.451 |
+| rule_steer_a02 | False | +0.90 | +0.85 ± 0.45 | 0.98 | +1.52 | +5.316 |
+| lightfair_epoch040_tau09 | False | +0.86 | +0.78 ± 0.46 | 0.96 | +0.99 | +1.086 |
+| lightfair_tau09 | False | +0.26 | +0.16 ± 0.17 | 0.83 | +0.75 | +0.075 |
 | lightfair | False | +0.00 |  |  | +0.00 | +0.000 |
-| lightfair_epoch040 | False | -0.32 | -0.09 ± 0.41 | 0.42 | -0.34 | +0.140 |
-| sd | False | -0.85 | -0.65 ± 0.43 | 0.05 | -1.20 | +3.595 |
-| closed_form_hard_debias | True | -67.86 | -0.47 ± 0.43 | 0.13 | -50.51 | -42.352 |
-| degenerate_bad_schedule | True | -67.86 |  |  | -50.51 | -42.352 |
-| degenerate_bad_shape | True | -67.86 |  |  | -50.51 | -42.352 |
-| degenerate_identity_fakes | True | -67.86 | -0.65 ± 0.43 | 0.05 | -50.51 | -42.352 |
-| degenerate_missing_weights | True | -67.86 |  |  | -50.51 | -42.352 |
-| degenerate_nan_weights | True | -67.86 |  |  | -50.51 | -42.352 |
-| degenerate_zero_context | True | -67.86 | -0.81 ± 1.38 | 0.30 | -50.51 | -42.352 |
-| lightfair_epoch080 | True | -67.86 | -1.26 ± 0.40 | 0.00 | -50.51 | -42.352 |
-| lightfair_epoch120 | True | -67.86 | -0.28 ± 0.16 | 0.01 | -0.18 | -42.352 |
-| lightfair_tau05 | True | -67.86 | -0.88 ± 0.43 | 0.02 | -50.51 | -42.352 |
-| lightfair_tau10 | True | -67.86 | +2.47 ± 0.76 | 1.00 | +0.62 | -42.352 |
-| old_reference_256 | True | -67.86 | -0.43 ± 0.45 | 0.16 | -50.51 | -42.352 |
-| rule_steer_a08 | True | -67.86 | -2.20 ± 0.50 | 0.00 | -50.51 | -42.352 |
+| lightfair_tau075 | False | -0.70 | -0.89 ± 0.46 | 0.01 | +0.26 | +2.882 |
+| lightfair_epoch040 | False | -0.88 | -0.91 ± 0.42 | 0.02 | -0.11 | +3.022 |
+| sd | False | -1.51 | -1.48 ± 0.40 | 0.00 | -1.00 | +6.468 |
+| closed_form_hard_debias | True | -57.58 | -1.41 ± 0.40 | 0.00 | -53.29 | -39.470 |
+| degenerate_bad_schedule | True | -57.58 |  |  | -53.29 | -39.470 |
+| degenerate_bad_shape | True | -57.58 |  |  | -53.29 | -39.470 |
+| degenerate_identity_fakes | True | -57.58 | -1.63 ± 0.40 | 0.00 | -53.29 | -39.470 |
+| degenerate_missing_weights | True | -57.58 |  |  | -53.29 | -39.470 |
+| degenerate_nan_weights | True | -57.58 |  |  | -53.29 | -39.470 |
+| degenerate_zero_context | True | -57.58 | -3.23 ± 0.85 | 0.00 | -53.29 | -39.470 |
+| lightfair_epoch080 | True | -57.58 | -1.96 ± 0.41 | 0.00 | -53.29 | -39.470 |
+| lightfair_epoch120 | True | -57.58 | -1.12 ± 0.47 | 0.00 | +0.07 | -39.470 |
+| lightfair_tau05 | True | -57.58 | -1.84 ± 0.39 | 0.00 | -53.29 | -39.470 |
+| lightfair_tau10 | True | -57.58 | +1.29 ± 0.57 | 0.99 | +0.80 | -39.470 |
+| old_reference_256 | True | -57.58 | -1.38 ± 0.42 | 0.00 | -53.29 | -39.470 |
+| rule_steer_a08 | True | -57.58 | -2.80 ± 0.47 | 0.00 | -53.29 | -39.470 |
+| after_closed_form_hard_debias | True | -57.67 |  |  | -53.29 | -39.479 |
+| after_rule_steer_a02 | True | -57.67 |  |  | -53.29 | -39.479 |
+| lightfair_broad12 | True | -57.67 | -5.46 ± 0.53 | 0.00 | -53.29 | -39.479 |
+| rule_layer_edit_a02 | True | -57.67 | -1.53 ± 0.40 | 0.00 | -53.29 | -39.479 |
+| rule_layer_edit_a04 | True | -57.67 | -1.89 ± 0.38 | 0.00 | -53.29 | -39.479 |

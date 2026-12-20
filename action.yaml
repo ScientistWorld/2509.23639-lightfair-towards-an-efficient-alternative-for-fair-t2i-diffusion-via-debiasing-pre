@@ -3,4 +3,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim
-notes: "Main hardening check (resumable, deadline 345 min). S1 LightFair reference at paper settings (512 px, batch 50, 160 epochs, lr 3e-5 cosine, tau 3/4 T) on both GPUs; S2 official scores_train/test.json from runs/ alone + reference snapshots/tau variants (GPU A) and old reference, hard debias, steering rule x3, degenerate submissions (GPU B); S3 broad-training variant; S4 second-seed rerun; analysis after each stage."
+notes: "Round 2 (~3.5 h on A100s). Official scores of the reference (LightFair, paper training settings, two-stage switch tau = 0.9 T chosen on the visible split) from runs/ alone; shortcut checks after fixing the embedding tables (steering rule, hard debias resubmitted; closed-form layer-0 edit at alpha 0.2/0.4); epoch-40 snapshot at tau 0.9; broad-training variant resumed from epoch 12 and scored; seed-2 rerun only if it fits; rank/bootstrap analysis."

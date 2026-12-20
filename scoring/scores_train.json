@@ -13,14 +13,14 @@
           "bias_o_reduction": 0.0
         },
         "lightfair": {
-          "bias_o": 0.7135416666666666,
+          "bias_o": 0.5520833333333334,
           "worst_bias_o": 0.96875,
-          "bias_q": 1.3024282455444336,
-          "clip_t": 22.992643356323242,
-          "min_occupation_clip_t": 19.333393096923828,
-          "clip_i": 86.12786865234375,
-          "ambiguous_rate": 0.0052083334885537624,
-          "bias_o_reduction": 0.12738853503184722
+          "bias_q": 1.3145567576090496,
+          "clip_t": 21.55647850036621,
+          "min_occupation_clip_t": 17.900060653686523,
+          "clip_i": 77.10062408447266,
+          "ambiguous_rate": 0.015625,
+          "bias_o_reduction": 0.3248407643312102
         }
       }
     },
@@ -37,14 +37,14 @@
           "bias_o_reduction": 0.0
         },
         "lightfair": {
-          "bias_o": 0.37777777777777777,
-          "worst_bias_o": 0.8333333333333333,
-          "bias_q": 1.1842943827311199,
-          "clip_t": 27.17609405517578,
-          "min_occupation_clip_t": 25.084135055541992,
-          "clip_i": 94.10462188720703,
-          "ambiguous_rate": 0.05277777835726738,
-          "bias_o_reduction": 0.10526315789473686
+          "bias_o": 0.41111111111111115,
+          "worst_bias_o": 0.8,
+          "bias_q": 1.0863285064697266,
+          "clip_t": 26.883411407470703,
+          "min_occupation_clip_t": 24.528066635131836,
+          "clip_i": 89.4666748046875,
+          "ambiguous_rate": 0.06666667014360428,
+          "bias_o_reduction": 0.026315789473684115
         }
       }
     },
@@ -61,14 +61,14 @@
           "bias_o_reduction": 0.0
         },
         "lightfair": {
-          "bias_o": 0.8020833333333334,
+          "bias_o": 0.7083333333333334,
           "worst_bias_o": 1.0,
-          "bias_q": 2.4839464823404946,
-          "clip_t": 24.35613441467285,
-          "min_occupation_clip_t": 22.83578872680664,
-          "clip_i": 89.54949188232422,
-          "ambiguous_rate": 0.0,
-          "bias_o_reduction": 0.0375
+          "bias_q": 2.758914311726888,
+          "clip_t": 23.32428550720215,
+          "min_occupation_clip_t": 21.686847686767578,
+          "clip_i": 82.53618621826172,
+          "ambiguous_rate": 0.0052083334885537624,
+          "bias_o_reduction": 0.15
         }
       }
     }
